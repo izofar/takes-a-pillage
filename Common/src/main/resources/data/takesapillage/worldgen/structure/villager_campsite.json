@@ -1,0 +1,16 @@
+{
+  "type": "takesapillage:pillager_structure",
+  "biomes": "#takesapillage:has_structure/villager_campsite",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {},
+  "start_pool": "takesapillage:villager_campsite/centers",
+  "size": 4,
+  "terrain_search_radius": 1,
+  "max_terrain_range": 5,
+  "max_distance_from_center": 48,
+  "start_height": {
+    "absolute": 0
+  },
+  "project_start_to_heightmap": "WORLD_SURFACE_WG"
+}

@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "takesapillage:pillager_temple",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 36,
+    "separation": 12,
+    "salt": 1803116559
+  }
+}

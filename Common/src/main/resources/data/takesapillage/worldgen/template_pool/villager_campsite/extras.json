@@ -1,0 +1,30 @@
+{
+  "name": "takesapillage:villager_campsite/extras",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_campsite/extra/crates",
+        "processors": "takesapillage:villager_campsite/campsite",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_campsite/extra/flowers",
+        "processors": "takesapillage:villager_campsite/campsite",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:empty_pool_element"
+      }
+    }
+  ]
+}

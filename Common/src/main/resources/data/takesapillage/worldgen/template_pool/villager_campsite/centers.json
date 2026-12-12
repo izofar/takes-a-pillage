@@ -1,0 +1,33 @@
+{
+  "name": "takesapillage:villager_campsite/centers",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_campsite/center/firepit",
+        "processors": "takesapillage:villager_campsite/campsite",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_campsite/center/meeting",
+        "processors": "takesapillage:villager_campsite/campsite",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_campsite/center/well",
+        "processors": "takesapillage:villager_campsite/campsite",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

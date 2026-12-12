@@ -1,0 +1,26 @@
+{
+  "structures": [
+    {
+      "structure": "takesapillage:villager_totem_inland",
+      "weight": 1
+    },
+    {
+      "structure": "takesapillage:villager_totem_shore",
+      "weight": 1
+    },
+    {
+      "structure": "takesapillage:villager_totem_ocean",
+      "weight": 1
+    },
+    {
+      "structure": "takesapillage:villager_totem_mountain",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 11,
+    "separation": 4,
+    "salt": 1952718391
+  }
+}

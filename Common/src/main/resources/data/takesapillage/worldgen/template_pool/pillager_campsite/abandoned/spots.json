@@ -1,0 +1,138 @@
+{
+  "name": "takesapillage:pillager_campsite/abandoned/spots",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_campsite/abandoned/camp/cage",
+        "processors": "takesapillage:pillager_campsite/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_campsite/abandoned/camp/hitching_post",
+        "processors": "takesapillage:pillager_campsite/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_campsite/abandoned/camp/lookout",
+        "processors": "takesapillage:pillager_campsite/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_campsite/abandoned/camp/mess_canopy",
+        "processors": "takesapillage:pillager_campsite/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_campsite/abandoned/camp/practice_range",
+        "processors": "takesapillage:pillager_campsite/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_campsite/abandoned/camp/supply_cart",
+        "processors": "takesapillage:pillager_campsite/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_campsite/abandoned/tent/large_black",
+        "processors": "takesapillage:pillager_campsite/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_campsite/abandoned/tent/large_brown",
+        "processors": "takesapillage:pillager_campsite/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_campsite/abandoned/tent/large_gray",
+        "processors": "takesapillage:pillager_campsite/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_campsite/abandoned/tent/small_black_1",
+        "processors": "takesapillage:pillager_campsite/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_campsite/abandoned/tent/small_black_4",
+        "processors": "takesapillage:pillager_campsite/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_campsite/abandoned/tent/small_brown_2",
+        "processors": "takesapillage:pillager_campsite/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_campsite/abandoned/tent/small_gray_0",
+        "processors": "takesapillage:pillager_campsite/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_campsite/abandoned/tent/small_gray_3",
+        "processors": "takesapillage:pillager_campsite/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:empty_pool_element"
+      }
+    }
+  ]
+}

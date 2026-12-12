@@ -1,0 +1,41 @@
+{
+  "parent": "takesapillage:root",
+  "display": {
+    "icon": {
+      "item": "minecraft:campfire"
+    },
+    "title": {
+      "translate": "advancements.takesapillage.villager_campsite.title"
+    },
+    "description": {
+      "translate": "advancements.takesapillage.villager_campsite.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "in_villager_campsite": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structure": "takesapillage:villager_campsite"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "in_villager_campsite"
+    ]
+  ]
+}

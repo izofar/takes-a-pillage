@@ -1,0 +1,168 @@
+{
+  "name": "takesapillage:villager_totem/shore",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_totem/shore/horned",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_totem/shore/horned",
+        "processors": "takesapillage:villager_totem/shore_weathered",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_totem/shore/horned",
+        "processors": "takesapillage:villager_totem/shore_ruined",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_totem/shore/moai",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_totem/shore/moai",
+        "processors": "takesapillage:villager_totem/shore_weathered",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_totem/shore/moai",
+        "processors": "takesapillage:villager_totem/shore_ruined",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_totem/shore/small",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_totem/shore/small",
+        "processors": "takesapillage:villager_totem/shore_weathered",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_totem/shore/small",
+        "processors": "takesapillage:villager_totem/shore_ruined",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_totem/shore/tall_hat",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_totem/shore/tall_hat",
+        "processors": "takesapillage:villager_totem/shore_weathered",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_totem/shore/tall_hat",
+        "processors": "takesapillage:villager_totem/shore_ruined",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_totem/shore/toppled",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_totem/shore/toppled",
+        "processors": "takesapillage:villager_totem/shore_weathered",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_totem/shore/toppled",
+        "processors": "takesapillage:villager_totem/shore_ruined",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_totem/shore/twins",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_totem/shore/twins",
+        "processors": "takesapillage:villager_totem/shore_weathered",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_totem/shore/twins",
+        "processors": "takesapillage:villager_totem/shore_ruined",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

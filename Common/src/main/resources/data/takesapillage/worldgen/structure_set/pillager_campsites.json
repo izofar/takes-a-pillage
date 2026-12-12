@@ -1,0 +1,22 @@
+{
+  "structures": [
+    {
+      "structure": "takesapillage:pillager_campsite",
+      "weight": 2
+    },
+    {
+      "structure": "takesapillage:pillager_campsite_abandoned",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 40,
+    "separation": 12,
+    "salt": 1625391147,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 4
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "takesapillage:pillager_campsite/entities/pillager",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:feature_pool_element",
+        "feature": "takesapillage:mob_feature_campsite_pillager",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

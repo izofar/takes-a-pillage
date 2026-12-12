@@ -1,0 +1,70 @@
+{
+
+	"item.takesapillage.archer_spawn_egg": "Archer Spawn Egg",
+	"item.takesapillage.skirmisher_spawn_egg": "Skirmisher Spawn Egg",
+	"item.takesapillage.legioner_spawn_egg": "Legioner Spawn Egg",
+	"item.takesapillage.stale_wart": "Stale Wart",
+	"block.takesapillage.stale_wart": "Stale Wart",
+
+	"item.takesapillage.ravager_horn": "Ravager Horn",
+	"item.takesapillage.bastille_blues_music_disc": "Music Disc",
+	"item.takesapillage.bastille_blues_music_disc.desc": "izofar - Bastille Blues",
+
+	"entity.takesapillage.clay_golem": "Clay Golem",
+	"entity.takesapillage.archer": "Archer",
+	"entity.takesapillage.skirmisher": "Skirmisher",
+	"entity.takesapillage.legioner": "Legioner",
+
+	"subtitle.takesapillage.entity.clay_golem.attack": "Clay Golem attacks",
+	"subtitle.takesapillage.entity.clay_golem.damage": "Clay Golem breaks",
+	"subtitle.takesapillage.entity.clay_golem.death": "Clay Golem dies",
+	"subtitle.takesapillage.entity.clay_golem.hurt": "Clay Golem hurts",
+	"subtitle.takesapillage.entity.clay_golem.repair": "Clay Golem repaired",
+	"subtitle.takesapillage.entity.clay_golem.step": "Clay Golem steps",
+
+	"subtitle.takesapillage.entity.legioner.ambient": "Legioner murmurs",
+	"subtitle.takesapillage.entity.legioner.celebrate": "Legioner celebrates",
+	"subtitle.takesapillage.entity.legioner.death": "Legioner dies",
+	"subtitle.takesapillage.entity.legioner.hurt": "Legioner hurts",
+
+	"advancements.takesapillage.root.title": "It Takes A Pillage",
+	"advancements.takesapillage.root.description": "Explore the Overworld for New Structures!",
+	"advancements.takesapillage.bastille.title": "Eh-eh-oh, eh-oh",
+	"advancements.takesapillage.bastille.description": "Locate a Bastille",
+	"advancements.takesapillage.pillager_camp.title": "Campfire Song Song",
+	"advancements.takesapillage.pillager_camp.description": "Locate a Pillager Camp",
+	"advancements.takesapillage.villager_campsite.title": "Happy Campers",
+	"advancements.takesapillage.villager_campsite.description": "Visit a Villager Campsite",
+	"advancements.takesapillage.pillager_campsite.title": "Ill Intents",
+	"advancements.takesapillage.pillager_campsite.description": "Stumble into a Pillager Campsite",
+	"advancements.takesapillage.unhorsed.title": "Unhorsed",
+	"advancements.takesapillage.unhorsed.description": "Defeat a Legioner while it is still in the saddle",
+	"advancements.takesapillage.pillager_temple.title": "Higher Calling",
+	"advancements.takesapillage.pillager_temple.description": "Climb to a Pillager Temple",
+	"advancements.takesapillage.spell_check.title": "Spell Check",
+	"advancements.takesapillage.spell_check.description": "Defeat an Evoker in its own Pillager Temple",
+	"advancements.takesapillage.stale_wart.title": "Terminator Seed",
+	"advancements.takesapillage.stale_wart.description": "Obtain Stale Wart. Replanting it is a violation of the license agreement",
+
+	"death.attack.clay_golem": "%1$s was pummeled by %2$s",
+	"death.attack.clay_golem.item": "%1$s was pummeled by %2$s using %3$s",
+	"death.attack.archer": "%1$s was sniped by %2$s",
+	"death.attack.archer.item": "%1$s was sniped by %2$s using %3$s",
+	"death.attack.skirmisher": "%1$s was chopped to bits by %2$s",
+	"death.attack.skirmisher.item": "%1$s was chopped to bits by %2$s while wielding %3$s",
+	"death.attack.legioner": "%1$s was struck down by %2$s",
+	"death.attack.legioner.item": "%1$s was struck down by %2$s while wielding %3$s",
+
+	"takesapillage.configGui.title": "It Takes a Pillage - Config",
+	"takesapillage.configGui.replaceIronGolems.title": "Clay Golem Spawns",
+	"takesapillage.configGui.peacefulGolemRate.title": "Peaceful Difficulty Clay Golem Replacement",
+	"takesapillage.configGui.easyGolemRate.title": "Easy Difficulty Clay Golem Replacement",
+	"takesapillage.configGui.normalGolemRate.title": "Normal Difficulty Clay Golem Replacement",
+	"takesapillage.configGui.hardGolemRate.title": "Hard Difficulty Clay Golem Replacement",
+	"takesapillage.configGui.removeBadOmen.title": "Milk Removes Bad Omen",
+	"takesapillage.configGui.pillageSiegesOccur.title": "Pillage Sieges",
+	"takesapillage.configGui.warbandPatrols.title": "Warband Patrols",
+
+	"instrument.takesapillage.raid_horn": "Raid Horn"
+
+}

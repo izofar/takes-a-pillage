@@ -1,25 +1,34 @@
-# eclipse
-bin
-*.launch
-.settings
-.metadata
-.classpath
-.project
+# Gradle and build output
+.gradle/
+build/
+out/
+!gradle/wrapper/gradle-wrapper.jar
 
-# idea
-out
+# Development runs (dev worlds, logs, server files)
+run/
+logs/
+*.log
+
+# Architectury / Loom caches
+.architectury-transformer/
+
+# IntelliJ IDEA
+.idea/
+*.iml
 *.ipr
 *.iws
-*.iml
-.idea
 
-# gradle
-build
-.gradle
+# Eclipse / VS Code (also used by jdtls in Neovim)
+.classpath
+.project
+.settings/
+bin/
+.vscode/
 
-# other
-eclipse
-run
+# OS files
+.DS_Store
+Thumbs.db
 
-# Files from Forge MDK
-forge*changelog.txt
+# Crash dumps
+hs_err_pid*
+*.hprof

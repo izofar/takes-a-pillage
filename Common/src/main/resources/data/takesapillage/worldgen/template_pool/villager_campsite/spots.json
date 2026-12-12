@@ -1,0 +1,183 @@
+{
+  "name": "takesapillage:villager_campsite/spots",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_campsite/tent/canopy_green",
+        "processors": "takesapillage:villager_campsite/campsite",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_campsite/tent/canopy_red",
+        "processors": "takesapillage:villager_campsite/campsite",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_campsite/tent/large_brown",
+        "processors": "takesapillage:villager_campsite/campsite",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_campsite/tent/large_green",
+        "processors": "takesapillage:villager_campsite/campsite",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_campsite/tent/large_white",
+        "processors": "takesapillage:villager_campsite/campsite",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_campsite/tent/lean_to",
+        "processors": "takesapillage:villager_campsite/campsite",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_campsite/tent/small_brown",
+        "processors": "takesapillage:villager_campsite/campsite",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_campsite/tent/small_green",
+        "processors": "takesapillage:villager_campsite/campsite",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_campsite/tent/small_light_blue",
+        "processors": "takesapillage:villager_campsite/campsite",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_campsite/tent/small_orange",
+        "processors": "takesapillage:villager_campsite/campsite",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_campsite/tent/small_white",
+        "processors": "takesapillage:villager_campsite/campsite",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_campsite/work/garden",
+        "processors": "takesapillage:villager_campsite/campsite",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_campsite/work/market_stall_blue",
+        "processors": "takesapillage:villager_campsite/campsite",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_campsite/work/market_stall_red",
+        "processors": "takesapillage:villager_campsite/campsite",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_campsite/work/market_stall_yellow",
+        "processors": "takesapillage:villager_campsite/campsite",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_campsite/work/pen",
+        "processors": "takesapillage:villager_campsite/campsite",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_campsite/work/storage",
+        "processors": "takesapillage:villager_campsite/campsite",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_campsite/work/tradepost",
+        "processors": "takesapillage:villager_campsite/campsite",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_campsite/work/woodpile",
+        "processors": "takesapillage:villager_campsite/campsite",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:empty_pool_element"
+      }
+    }
+  ]
+}

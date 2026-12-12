@@ -1,0 +1,24 @@
+{
+  "name": "takesapillage:pillager_campsite/centers",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_campsite/center/fire",
+        "processors": "takesapillage:pillager_campsite/campsite",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_campsite/center/standard",
+        "processors": "takesapillage:pillager_campsite/campsite",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

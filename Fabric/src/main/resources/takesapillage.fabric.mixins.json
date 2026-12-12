@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_17",
+  "package": "com.izofar.takesapillage.fabric.mixin",
+  "mixins": [
+    "MilkBucketItemMixin",
+    "RaiderTypeAccessor"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

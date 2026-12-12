@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_17",
+  "package": "com.izofar.takesapillage.mixin",
+  "mixins": [
+    "AbstractHorseMixin",
+    "AnimalMixin",
+    "CarvedPumpkinBlockMixin",
+    "ClayGolemSensorMixin",
+    "CustomDeathMessageMixin",
+    "ServerLevelMixin",
+    "StructureTemplateMixin",
+    "VillagerMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

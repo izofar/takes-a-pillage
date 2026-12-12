@@ -1,0 +1,14 @@
+{
+  "name": "takesapillage:villager_campsite/entities/clay_golem",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:feature_pool_element",
+        "feature": "takesapillage:mob_feature_clay_golem",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

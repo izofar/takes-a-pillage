@@ -1,0 +1,30 @@
+{
+  "name": "takesapillage:villager_campsite/abandoned/extras",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_campsite/abandoned/extra/crates",
+        "processors": "takesapillage:villager_campsite/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_campsite/abandoned/extra/flowers",
+        "processors": "takesapillage:villager_campsite/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:empty_pool_element"
+      }
+    }
+  ]
+}

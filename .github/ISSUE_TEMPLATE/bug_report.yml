@@ -51,6 +51,7 @@ body:
         label: Mod Version
         description: The version of the mod you were using when the bug occured
         options:
+          - "1.1.0"
           - "1.0.3"
           - "1.0.2"
           - "1.0.1"
@@ -81,7 +82,7 @@ body:
       attributes:
         label: Mod Loader Version
         description: The version of the mod loader you were using when the bug occured
-        placeholder: 36.2.0
+        placeholder: 47.4.29
       validations:
         required: true
   -   type: textarea

@@ -1,0 +1,14 @@
+{
+  "name": "takesapillage:pillager_temple/entities/zombie_villager",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:feature_pool_element",
+        "feature": "takesapillage:mob_feature_zombie_villager",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

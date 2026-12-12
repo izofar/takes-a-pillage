@@ -1,0 +1,45 @@
+architectury {
+	fabric()
+}
+
+configurations {
+	runtimeClasspath.extendsFrom common
+	developmentFabric.extendsFrom common
+}
+
+// Fabric Loader looks up the access widener inside this module's own resources during development runs
+processResources {
+	from(project(":Common").file("src/main/resources/${mod_id}.accesswidener"))
+}
+
+repositories {
+	maven {
+		name = "TerraformersMC"; url = "https://maven.terraformersmc.com/releases/"
+	}
+}
+
+dependencies {
+	modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+	// Mod Menu opens the config screen; it is optional, so it is only on the compile classpath
+	modCompileOnly("com.terraformersmc:modmenu:${modmenu_version}") {
+		transitive = false
+	}
+}
+
+loom {
+	runs {
+		client {
+			client()
+			setConfigName("Fabric Client")
+		}
+		server {
+			server()
+			setConfigName("Fabric Server")
+		}
+	}
+}
+
+remapJar {
+	injectAccessWidener = true
+}

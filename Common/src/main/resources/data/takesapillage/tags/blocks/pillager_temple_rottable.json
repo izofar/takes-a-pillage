@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:quartz_pillar",
+    "minecraft:quartz_bricks",
+    "minecraft:quartz_stairs",
+    "minecraft:quartz_slab",
+    "minecraft:smooth_quartz_stairs",
+    "minecraft:smooth_quartz_slab",
+    "minecraft:bookshelf",
+    "minecraft:obsidian",
+    "minecraft:crying_obsidian"
+  ]
+}

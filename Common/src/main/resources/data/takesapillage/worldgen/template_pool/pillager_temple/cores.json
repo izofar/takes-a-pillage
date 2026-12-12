@@ -1,0 +1,51 @@
+{
+  "name": "takesapillage:pillager_temple/cores",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_temple/core/brewing",
+        "processors": "takesapillage:pillager_temple/ruin",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_temple/core/conversion",
+        "processors": "takesapillage:pillager_temple/ruin",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_temple/core/enchanting",
+        "processors": "takesapillage:pillager_temple/ruin",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_temple/core/portal",
+        "processors": "takesapillage:pillager_temple/ruin",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_temple/core/undying",
+        "processors": "takesapillage:pillager_temple/ruin",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

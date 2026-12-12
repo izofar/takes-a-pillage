@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "nether_wart_block",
+  "pattern": [
+    "WWW",
+    "WWW",
+    "WWW"
+  ],
+  "key": {
+    "W": {
+      "item": "takesapillage:stale_wart"
+    }
+  },
+  "result": {
+    "item": "minecraft:nether_wart_block"
+  }
+}

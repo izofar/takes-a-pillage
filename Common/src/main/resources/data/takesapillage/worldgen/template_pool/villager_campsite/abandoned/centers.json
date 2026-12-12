@@ -1,0 +1,33 @@
+{
+  "name": "takesapillage:villager_campsite/abandoned/centers",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_campsite/abandoned/center/firepit",
+        "processors": "takesapillage:villager_campsite/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_campsite/abandoned/center/meeting",
+        "processors": "takesapillage:villager_campsite/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:villager_campsite/abandoned/center/well",
+        "processors": "takesapillage:villager_campsite/abandoned",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

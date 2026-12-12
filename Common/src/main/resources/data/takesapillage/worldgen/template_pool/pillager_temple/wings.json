@@ -1,0 +1,138 @@
+{
+  "name": "takesapillage:pillager_temple/wings",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_temple/wing/arch",
+        "processors": "takesapillage:pillager_temple/ruin",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_temple/wing/arch",
+        "processors": "takesapillage:pillager_temple/ruin_heavy",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_temple/wing/colonnade_0",
+        "processors": "takesapillage:pillager_temple/ruin",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_temple/wing/colonnade_0",
+        "processors": "takesapillage:pillager_temple/ruin_heavy",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_temple/wing/colonnade_1",
+        "processors": "takesapillage:pillager_temple/ruin",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_temple/wing/colonnade_1",
+        "processors": "takesapillage:pillager_temple/ruin_heavy",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_temple/wing/fallen_column",
+        "processors": "takesapillage:pillager_temple/ruin",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_temple/wing/fallen_column",
+        "processors": "takesapillage:pillager_temple/ruin_heavy",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_temple/wing/shrine",
+        "processors": "takesapillage:pillager_temple/ruin",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_temple/wing/shrine",
+        "processors": "takesapillage:pillager_temple/ruin_heavy",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_temple/wing/steps",
+        "processors": "takesapillage:pillager_temple/ruin",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_temple/wing/steps",
+        "processors": "takesapillage:pillager_temple/ruin_heavy",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_temple/wing/window",
+        "processors": "takesapillage:pillager_temple/ruin",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "takesapillage:pillager_temple/wing/window",
+        "processors": "takesapillage:pillager_temple/ruin_heavy",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:empty_pool_element"
+      }
+    }
+  ]
+}
