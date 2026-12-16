@@ -3,49 +3,30 @@ package com.izofar.takesapillage.client.gui;
 import com.izofar.takesapillage.TakesAPillage;
 import com.izofar.takesapillage.config.ModConfig;
 import java.util.function.DoubleConsumer;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.OptionInstance;
 import net.minecraft.client.Options;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.OptionsList;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.network.chat.CommonComponents;
+import net.minecraft.client.gui.screens.options.OptionsSubScreen;
 import net.minecraft.network.chat.Component;
 
-/** Edits {@link ModConfig}; opened from the mod list (Forge) or from Mod Menu (Fabric). Saves when closed. */
-public class ConfigScreen extends Screen {
-
-    private static final int TITLE_HEIGHT = 8;
-    private static final int OPTIONS_LIST_TOP_HEIGHT = 24;
-    private static final int OPTIONS_LIST_BOTTOM_OFFSET = 32;
-    private static final int OPTIONS_LIST_ITEM_HEIGHT = 25;
-    private static final int BUTTON_WIDTH = 200;
-    private static final int BUTTON_HEIGHT = 20;
-    private static final int DONE_BUTTON_TOP_OFFSET = 26;
-
-    private final Screen parentScreen;
-    private OptionsList optionsList;
+/** Edits {@link ModConfig}; opened from the mod list (NeoForge, Forge) or from Mod Menu (Fabric). Saves when closed. */
+public class ConfigScreen extends OptionsSubScreen {
 
     public ConfigScreen(Screen parentScreen) {
-        super(Component.translatable(TakesAPillage.MODID + ".configGui.title"));
-        this.parentScreen = parentScreen;
+        super(parentScreen, Minecraft.getInstance().options, Component.translatable(TakesAPillage.MODID + ".configGui.title"));
     }
 
     @Override
-    protected void init() {
-        this.optionsList = new OptionsList(this.minecraft, this.width, this.height, OPTIONS_LIST_TOP_HEIGHT, this.height - OPTIONS_LIST_BOTTOM_OFFSET, OPTIONS_LIST_ITEM_HEIGHT);
-        this.optionsList.addBig(OptionInstance.createBoolean(key("replaceIronGolems"), ModConfig.replaceIronGolems, value -> ModConfig.replaceIronGolems = value));
-        this.optionsList.addBig(rateSlider("peacefulGolemRate", ModConfig.peacefulReplacementRate, value -> ModConfig.peacefulReplacementRate = value));
-        this.optionsList.addBig(rateSlider("easyGolemRate", ModConfig.easyReplacementRate, value -> ModConfig.easyReplacementRate = value));
-        this.optionsList.addBig(rateSlider("normalGolemRate", ModConfig.normalReplacementRate, value -> ModConfig.normalReplacementRate = value));
-        this.optionsList.addBig(rateSlider("hardGolemRate", ModConfig.hardReplacementRate, value -> ModConfig.hardReplacementRate = value));
-        this.optionsList.addBig(OptionInstance.createBoolean(key("removeBadOmen"), ModConfig.milkRemovesBadOmen, value -> ModConfig.milkRemovesBadOmen = value));
-        this.optionsList.addBig(OptionInstance.createBoolean(key("pillageSiegesOccur"), ModConfig.pillageSieges, value -> ModConfig.pillageSieges = value));
-        this.optionsList.addBig(OptionInstance.createBoolean(key("warbandPatrols"), ModConfig.warbandPatrols, value -> ModConfig.warbandPatrols = value));
-        this.addWidget(this.optionsList);
-        this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, button -> this.onClose())
-                .bounds((this.width - BUTTON_WIDTH) / 2, this.height - DONE_BUTTON_TOP_OFFSET, BUTTON_WIDTH, BUTTON_HEIGHT)
-                .build());
+    protected void addOptions() {
+        this.list.addBig(OptionInstance.createBoolean(key("replaceIronGolems"), ModConfig.replaceIronGolems, value -> ModConfig.replaceIronGolems = value));
+        this.list.addBig(rateSlider("peacefulGolemRate", ModConfig.peacefulReplacementRate, value -> ModConfig.peacefulReplacementRate = value));
+        this.list.addBig(rateSlider("easyGolemRate", ModConfig.easyReplacementRate, value -> ModConfig.easyReplacementRate = value));
+        this.list.addBig(rateSlider("normalGolemRate", ModConfig.normalReplacementRate, value -> ModConfig.normalReplacementRate = value));
+        this.list.addBig(rateSlider("hardGolemRate", ModConfig.hardReplacementRate, value -> ModConfig.hardReplacementRate = value));
+        this.list.addBig(OptionInstance.createBoolean(key("removeBadOmen"), ModConfig.milkRemovesBadOmen, value -> ModConfig.milkRemovesBadOmen = value));
+        this.list.addBig(OptionInstance.createBoolean(key("pillageSiegesOccur"), ModConfig.pillageSieges, value -> ModConfig.pillageSieges = value));
+        this.list.addBig(OptionInstance.createBoolean(key("warbandPatrols"), ModConfig.warbandPatrols, value -> ModConfig.warbandPatrols = value));
     }
 
     private static String key(String option) {
@@ -63,17 +44,10 @@ public class ConfigScreen extends Screen {
                 percent -> setter.accept(percent / 100.0D));
     }
 
+    /** Runs however the screen is left (Done, Escape, or another screen replacing it). */
     @Override
-    public void onClose() {
+    public void removed() {
+        super.removed();
         ModConfig.save();
-        this.minecraft.setScreen(this.parentScreen);
-    }
-
-    @Override
-    public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-        this.renderBackground(guiGraphics);
-        this.optionsList.render(guiGraphics, mouseX, mouseY, partialTick);
-        guiGraphics.drawCenteredString(this.font, this.title, this.width / 2, TITLE_HEIGHT, 0xFFFFFF);
-        super.render(guiGraphics, mouseX, mouseY, partialTick);
     }
 }

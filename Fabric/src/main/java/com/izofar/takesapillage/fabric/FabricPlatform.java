@@ -11,7 +11,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -21,7 +20,6 @@ import net.minecraft.world.entity.raid.Raider;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.RecordItem;
 import net.minecraft.world.item.SpawnEggItem;
 
 public final class FabricPlatform implements Platform {
@@ -39,11 +37,6 @@ public final class FabricPlatform implements Platform {
     @Override
     public Item createSpawnEgg(Holder<? extends EntityType<? extends Mob>> entityType, int backgroundColor, int highlightColor, Item.Properties properties) {
         return new SpawnEggItem(entityType.value(), backgroundColor, highlightColor, properties);
-    }
-
-    @Override
-    public Item createRecordItem(int comparatorValue, Holder<SoundEvent> sound, Item.Properties properties, int lengthInSeconds) {
-        return new RecordItem(comparatorValue, sound.value(), properties, lengthInSeconds);
     }
 
     /**
@@ -66,7 +59,7 @@ public final class FabricPlatform implements Platform {
     }
 
     @Override
-    public AbstractArrow customArrow(ItemStack weapon, AbstractArrow arrow) {
+    public AbstractArrow customArrow(ItemStack weapon, ItemStack projectile, AbstractArrow arrow) {
         return arrow;
     }
 

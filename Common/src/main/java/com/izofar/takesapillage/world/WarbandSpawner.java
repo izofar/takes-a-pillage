@@ -85,7 +85,7 @@ public class WarbandSpawner {
             member.findPatrolTarget();
         }
         member.setPos(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D);
-        member.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.PATROL, null, null);
+        member.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.PATROL, null);
         if (type == ModEntityTypes.LEGIONER.value()) {
             var horse = WarHorses.mount(level, member, MobSpawnType.PATROL, null, true);
             if (horse != null) {

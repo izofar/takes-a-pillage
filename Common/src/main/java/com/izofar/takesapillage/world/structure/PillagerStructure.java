@@ -3,6 +3,7 @@ package com.izofar.takesapillage.world.structure;
 import com.izofar.takesapillage.init.ModStructures;
 import com.izofar.takesapillage.util.ModStructureUtils;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -13,12 +14,15 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
+import net.minecraft.world.level.levelgen.structure.pools.alias.PoolAliasLookup;
+import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure;
 
+import java.util.List;
 import java.util.Optional;
 
 public class PillagerStructure extends Structure {
 
-    public static final Codec<PillagerStructure> CODEC = RecordCodecBuilder.<PillagerStructure>mapCodec(instance ->
+    public static final MapCodec<PillagerStructure> CODEC = RecordCodecBuilder.<PillagerStructure>mapCodec(instance ->
             instance.group(PillagerStructure.settingsCodec(instance),
                     StructureTemplatePool.CODEC.fieldOf("start_pool").forGetter(structure -> structure.startPool),
                     ResourceLocation.CODEC.optionalFieldOf("start_jigsaw_name").forGetter(structure -> structure.startJigsawName),
@@ -30,7 +34,7 @@ public class PillagerStructure extends Structure {
                     Codec.intRange(1, 128).fieldOf("max_distance_from_center").forGetter(structure -> structure.maxDistanceFromCenter),
                     Codec.BOOL.optionalFieldOf("require_dry_land", true).forGetter(structure -> structure.requireDryLand),
                     Codec.INT.optionalFieldOf("min_surface_y", Integer.MIN_VALUE).forGetter(structure -> structure.minSurfaceY)
-            ).apply(instance, PillagerStructure::new)).codec();
+            ).apply(instance, PillagerStructure::new));
 
     private final Holder<StructureTemplatePool> startPool;
     private final Optional<ResourceLocation> startJigsawName;
@@ -79,6 +83,7 @@ public class PillagerStructure extends Structure {
             return Optional.empty();
         }
         BlockPos blockpos = context.chunkPos().getMiddleBlockPosition(0);
-        return JigsawPlacement.addPieces(context, this.startPool, this.startJigsawName, this.size, blockpos, false, this.projectStartToHeightmap, this.maxDistanceFromCenter);
+        return JigsawPlacement.addPieces(context, this.startPool, this.startJigsawName, this.size, blockpos, false, this.projectStartToHeightmap, this.maxDistanceFromCenter,
+                PoolAliasLookup.create(List.of(), blockpos, context.seed()), JigsawStructure.DEFAULT_DIMENSION_PADDING, JigsawStructure.DEFAULT_LIQUID_SETTINGS);
     }
 }

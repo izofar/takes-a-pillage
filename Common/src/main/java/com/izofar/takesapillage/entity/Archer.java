@@ -1,9 +1,10 @@
 package com.izofar.takesapillage.entity;
 
 import com.izofar.takesapillage.platform.Platform;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
@@ -69,7 +70,7 @@ public class Archer extends AbstractIllager implements RangedAttackMob {
     }
 
     @Override
-    public void applyRaidBuffs(int round, boolean b) {}
+    public void applyRaidBuffs(ServerLevel level, int round, boolean b) {}
 
     @Override
     public SoundEvent getCelebrateSound() {
@@ -83,7 +84,7 @@ public class Archer extends AbstractIllager implements RangedAttackMob {
     public void performRangedAttack(LivingEntity entity, float f) {
         ItemStack weapon = this.getItemInHand(ProjectileUtil.getWeaponHoldingHand(this, Items.BOW));
         ItemStack itemstack = this.getProjectile(weapon);
-        AbstractArrow abstractarrow = Platform.INSTANCE.customArrow(weapon, this.getArrow(itemstack, f));
+        AbstractArrow abstractarrow = Platform.INSTANCE.customArrow(weapon, itemstack, this.getArrow(itemstack, f, weapon));
         double d0 = entity.getX() - this.getX();
         double d1 = entity.getY(0.3333333333333333D) - abstractarrow.getY();
         double d2 = entity.getZ() - this.getZ();
@@ -93,7 +94,7 @@ public class Archer extends AbstractIllager implements RangedAttackMob {
         this.level().addFreshEntity(abstractarrow);
     }
 
-    protected AbstractArrow getArrow(ItemStack itemstack, float f) { return ProjectileUtil.getMobArrow(this, itemstack, f); }
+    protected AbstractArrow getArrow(ItemStack itemstack, float f, ItemStack weapon) { return ProjectileUtil.getMobArrow(this, itemstack, f, weapon); }
 
     @Override
     public boolean canFireProjectileWeapon(ProjectileWeaponItem item) {
@@ -102,12 +103,12 @@ public class Archer extends AbstractIllager implements RangedAttackMob {
 
     @Nullable
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor levelaccessor, DifficultyInstance difficulty, MobSpawnType spawntype, @Nullable SpawnGroupData data, @Nullable CompoundTag tag) {
-        data = super.finalizeSpawn(levelaccessor, difficulty, spawntype, data, tag);
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor levelaccessor, DifficultyInstance difficulty, MobSpawnType spawntype, @Nullable SpawnGroupData data) {
+        data = super.finalizeSpawn(levelaccessor, difficulty, spawntype, data);
         ((GroundPathNavigation)this.getNavigation()).setCanOpenDoors(true);
         RandomSource randomsource = levelaccessor.getRandom();
         this.populateDefaultEquipmentSlots(randomsource, difficulty);
-        this.populateDefaultEquipmentEnchantments(randomsource, difficulty);
+        this.populateDefaultEquipmentEnchantments(levelaccessor, randomsource, difficulty);
         this.setCanPickUpLoot((this.random.nextFloat() < 0.55F * difficulty.getSpecialMultiplier()));
         return data;
     }
@@ -116,7 +117,7 @@ public class Archer extends AbstractIllager implements RangedAttackMob {
     public boolean isAlliedTo(Entity entity) {
         if (super.isAlliedTo(entity)) {
             return true;
-        } else if (entity instanceof LivingEntity livingEntity && livingEntity.getMobType() == MobType.ILLAGER) {
+        } else if (entity.getType().is(EntityTypeTags.ILLAGER)) {
             return this.getTeam() == null && entity.getTeam() == null;
         } else {
             return false;

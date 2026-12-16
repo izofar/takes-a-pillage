@@ -75,6 +75,8 @@ Pillagers won't only sit idly waiting for a player with bad omen to attack a vil
 * Fixed the ravager horn not breaking when held to the end, raising bad omen when it didn't sound, and clearing bad omen while raids are disabled
 * Fixed `/locate` hanging on some structures and with terrain mods such as Tectonic
 * Removed infested blocks from bastille walls
+* [Fabric] Fixed jukeboxes treating the Bastille Blues disc as 66 minutes long instead of 3 minutes 18 seconds
+* Fixed a pillager camp path piece pointing at a missing jigsaw pool, which logged a warning when camps generated
 <hr/>
 
 ### v1.0.3

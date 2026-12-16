@@ -1,0 +1,8 @@
+{
+  "sound_event": "takesapillage:bastille_blues",
+  "description": {
+    "translate": "item.takesapillage.bastille_blues_music_disc.desc"
+  },
+  "length_in_seconds": 198.4,
+  "comparator_output": 4
+}

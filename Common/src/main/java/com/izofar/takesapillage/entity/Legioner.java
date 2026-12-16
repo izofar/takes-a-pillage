@@ -3,12 +3,13 @@ package com.izofar.takesapillage.entity;
 import com.izofar.takesapillage.entity.ai.ShieldGoal;
 import com.izofar.takesapillage.init.ModSounds;
 import com.izofar.takesapillage.platform.Platform;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
@@ -37,7 +38,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 
 import org.jetbrains.annotations.Nullable;
-import java.util.UUID;
+import com.izofar.takesapillage.TakesAPillage;
+import net.minecraft.resources.ResourceLocation;
 
 public class Legioner extends AbstractIllager implements IShieldedMob {
 
@@ -45,8 +47,8 @@ public class Legioner extends AbstractIllager implements IShieldedMob {
     private static final EntityDataAccessor<Boolean> DATA_SHIELD_HAND = SynchedEntityData.defineId(Legioner.class, EntityDataSerializers.BOOLEAN); // True for Main Hand, False for Offhand
     private static final EntityDataAccessor<Integer> DATA_SHIELD_COOLDOWN = SynchedEntityData.defineId(Legioner.class, EntityDataSerializers.INT);
 
-    private static final UUID SPEED_MODIFIER_ATTACKING_UUID = UUID.fromString("3520BCE0-D755-458F-944B-A528DB8EF9DC");
-    private static final AttributeModifier SPEED_MODIFIER_BLOCKING = new AttributeModifier(SPEED_MODIFIER_ATTACKING_UUID, "Shielded speed penalty", -0.10D, AttributeModifier.Operation.ADDITION);
+    private static final ResourceLocation SPEED_MODIFIER_BLOCKING_ID = TakesAPillage.id("shielded_speed_penalty");
+    private static final AttributeModifier SPEED_MODIFIER_BLOCKING = new AttributeModifier(SPEED_MODIFIER_BLOCKING_ID, -0.10D, AttributeModifier.Operation.ADD_VALUE);
 
     public Legioner(EntityType<? extends AbstractIllager> entitytype, Level world) { super(entitytype, world); }
 
@@ -65,7 +67,8 @@ public class Legioner extends AbstractIllager implements IShieldedMob {
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(1, new ShieldGoal<>(this, Player.class));
         this.goalSelector.addGoal(2, new AbstractIllager.RaiderOpenDoorGoal(this));
-        this.goalSelector.addGoal(4, new LegionerMeleeAttackGoal(this));
+        // on horseback the attack box spans the horse (Mob.getAttackBoundingBox), so the reach already grows to match
+        this.goalSelector.addGoal(4, new MeleeAttackGoal(this, 1.25D, true));
         this.targetSelector.addGoal(1, (new HurtByTargetGoal(this, Raider.class)).setAlertOthers());
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, AbstractVillager.class, true));
@@ -76,11 +79,11 @@ public class Legioner extends AbstractIllager implements IShieldedMob {
     }
 
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        this.entityData.define(DATA_IS_SHIELDED, false);
-        this.entityData.define(DATA_SHIELD_HAND, false);
-        this.entityData.define(DATA_SHIELD_COOLDOWN, 0);
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_IS_SHIELDED, false);
+        builder.define(DATA_SHIELD_HAND, false);
+        builder.define(DATA_SHIELD_COOLDOWN, 0);
     }
 
     @Override
@@ -93,12 +96,12 @@ public class Legioner extends AbstractIllager implements IShieldedMob {
 
     @Nullable
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor levelaccessor, DifficultyInstance difficulty, MobSpawnType spawntype, @Nullable SpawnGroupData data, @Nullable CompoundTag tag) {
-        SpawnGroupData spawngroupdata = super.finalizeSpawn(levelaccessor, difficulty, spawntype, data, tag);
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor levelaccessor, DifficultyInstance difficulty, MobSpawnType spawntype, @Nullable SpawnGroupData data) {
+        SpawnGroupData spawngroupdata = super.finalizeSpawn(levelaccessor, difficulty, spawntype, data);
         ((GroundPathNavigation)this.getNavigation()).setCanOpenDoors(true);
         RandomSource randomsource = levelaccessor.getRandom();
         this.populateDefaultEquipmentSlots(randomsource, difficulty);
-        this.populateDefaultEquipmentEnchantments(randomsource, difficulty);
+        this.populateDefaultEquipmentEnchantments(levelaccessor, randomsource, difficulty);
         return spawngroupdata;
     }
 
@@ -111,7 +114,7 @@ public class Legioner extends AbstractIllager implements IShieldedMob {
     @Override
     public boolean isAlliedTo(Entity entity) {
         if (super.isAlliedTo(entity)) return true;
-        else if (entity instanceof LivingEntity livingEntity && livingEntity.getMobType() == MobType.ILLAGER) return (this.getTeam() == null && entity.getTeam() == null);
+        else if (entity.getType().is(EntityTypeTags.ILLAGER)) return (this.getTeam() == null && entity.getTeam() == null);
         return false;
     }
 
@@ -122,7 +125,7 @@ public class Legioner extends AbstractIllager implements IShieldedMob {
     }
 
     @Override
-    public void applyRaidBuffs(int round, boolean b) {}
+    public void applyRaidBuffs(ServerLevel level, int round, boolean b) {}
 
     @Override
     public void knockback(double x, double y, double z){
@@ -162,7 +165,7 @@ public class Legioner extends AbstractIllager implements IShieldedMob {
                 this.setUsingShield(true);
                 this.setShieldMainhand(interactionhand == InteractionHand.MAIN_HAND);
                 AttributeInstance attributeinstance = this.getAttribute(Attributes.MOVEMENT_SPEED);
-                if (attributeinstance != null && !attributeinstance.hasModifier(SPEED_MODIFIER_BLOCKING)) {
+                if (attributeinstance != null && !attributeinstance.hasModifier(SPEED_MODIFIER_BLOCKING_ID)) {
                     attributeinstance.addTransientModifier(SPEED_MODIFIER_BLOCKING);
                 }
             }
@@ -178,7 +181,7 @@ public class Legioner extends AbstractIllager implements IShieldedMob {
                 this.setUsingShield(false);
                 AttributeInstance attributeinstance = this.getAttribute(Attributes.MOVEMENT_SPEED);
                 if(attributeinstance != null)
-                    attributeinstance.removeModifier(SPEED_MODIFIER_BLOCKING);
+                    attributeinstance.removeModifier(SPEED_MODIFIER_BLOCKING_ID);
             }
         }
     }
@@ -213,24 +216,6 @@ public class Legioner extends AbstractIllager implements IShieldedMob {
 
     public InteractionHand getShieldHand(){
         return this.isUsingShield() ? (this.isShieldMainhand() ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND) : null;
-    }
-
-    /** On horseback the horse keeps the legioner a body-width further from its target, so the reach grows to match. */
-    private static class LegionerMeleeAttackGoal extends MeleeAttackGoal {
-
-        LegionerMeleeAttackGoal(Legioner legioner) {
-            super(legioner, 1.25D, true);
-        }
-
-        @Override
-        protected double getAttackReachSqr(LivingEntity target) {
-            Entity vehicle = this.mob.getVehicle();
-            if (vehicle == null) {
-                return super.getAttackReachSqr(target);
-            }
-            double reach = this.mob.getBbWidth() * 2.0F + vehicle.getBbWidth();
-            return reach * reach + target.getBbWidth();
-        }
     }
 
     @Override

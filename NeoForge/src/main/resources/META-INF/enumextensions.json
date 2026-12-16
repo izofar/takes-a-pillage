@@ -1,0 +1,22 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/world/entity/raid/Raid$RaiderType",
+      "name": "TAKESAPILLAGE_ARCHER",
+      "constructor": "(Ljava/util/function/Supplier;[I)V",
+      "parameters": { "class": "com/izofar/takesapillage/neoforge/NeoForgeRaiderTypes", "field": "ARCHER" }
+    },
+    {
+      "enum": "net/minecraft/world/entity/raid/Raid$RaiderType",
+      "name": "TAKESAPILLAGE_SKIRMISHER",
+      "constructor": "(Ljava/util/function/Supplier;[I)V",
+      "parameters": { "class": "com/izofar/takesapillage/neoforge/NeoForgeRaiderTypes", "field": "SKIRMISHER" }
+    },
+    {
+      "enum": "net/minecraft/world/entity/raid/Raid$RaiderType",
+      "name": "TAKESAPILLAGE_LEGIONER",
+      "constructor": "(Ljava/util/function/Supplier;[I)V",
+      "parameters": { "class": "com/izofar/takesapillage/neoforge/NeoForgeRaiderTypes", "field": "LEGIONER" }
+    }
+  ]
+}

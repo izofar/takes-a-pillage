@@ -35,7 +35,7 @@ public class RavagerHornItem extends InstrumentItem {
     }
 
     private static void breakHorn(ItemStack stack, LivingEntity livingEntity) {
-        stack.hurtAndBreak(1, livingEntity, entity -> entity.broadcastBreakEvent(entity.getUsedItemHand()));
+        stack.hurtAndBreak(1, livingEntity, LivingEntity.getSlotForHand(livingEntity.getUsedItemHand()));
     }
 
     @Override

@@ -1,9 +1,11 @@
 package com.izofar.takesapillage.block;
 
 import com.izofar.takesapillage.init.ModItems;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BushBlock;
@@ -19,6 +21,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * cannot be planted again. Only the pillager temples place it.
  */
 public class StaleWartBlock extends BushBlock {
+    public static final MapCodec<StaleWartBlock> CODEC = simpleCodec(StaleWartBlock::new);
     public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
     private static final VoxelShape[] SHAPE_BY_AGE = new VoxelShape[] {
             Block.box(0.0D, 0.0D, 0.0D, 16.0D, 5.0D, 16.0D),
@@ -32,8 +35,12 @@ public class StaleWartBlock extends BushBlock {
     }
 
     @Override
-    @SuppressWarnings("deprecation")
-    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    protected MapCodec<StaleWartBlock> codec() {
+        return CODEC;
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE_BY_AGE[state.getValue(AGE)];
     }
 
@@ -43,7 +50,7 @@ public class StaleWartBlock extends BushBlock {
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state) {
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
         return new ItemStack(ModItems.STALE_WART.value());
     }
 

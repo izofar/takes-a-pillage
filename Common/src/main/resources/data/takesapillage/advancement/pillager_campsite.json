@@ -1,0 +1,41 @@
+{
+  "parent": "takesapillage:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:gray_wool"
+    },
+    "title": {
+      "translate": "advancements.takesapillage.pillager_campsite.title"
+    },
+    "description": {
+      "translate": "advancements.takesapillage.pillager_campsite.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "in_pillager_campsite": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "takesapillage:pillager_campsite"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "in_pillager_campsite"
+    ]
+  ]
+}

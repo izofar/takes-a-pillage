@@ -1,0 +1,35 @@
+{
+  "parent": "takesapillage:pillager_temple",
+  "display": {
+    "icon": {
+      "id": "takesapillage:stale_wart"
+    },
+    "title": {
+      "translate": "advancements.takesapillage.stale_wart.title"
+    },
+    "description": {
+      "translate": "advancements.takesapillage.stale_wart.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "stale_wart": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "takesapillage:stale_wart"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "stale_wart"
+    ]
+  ]
+}

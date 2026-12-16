@@ -1,9 +1,9 @@
 package com.izofar.takesapillage.entity;
 
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
@@ -19,7 +19,6 @@ import net.minecraft.world.entity.ai.util.GoalUtils;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.monster.AbstractIllager;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.monster.Ravager;
 import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.raid.Raider;
@@ -41,7 +40,7 @@ public class Skirmisher extends AbstractIllager {
     }
 
     @Override
-    public void applyRaidBuffs(int round, boolean b) {}
+    public void applyRaidBuffs(ServerLevel level, int round, boolean b) {}
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
@@ -58,7 +57,8 @@ public class Skirmisher extends AbstractIllager {
         this.goalSelector.addGoal(1, new SkirmisherBreakDoorGoal(this));
         this.goalSelector.addGoal(2, new AbstractIllager.RaiderOpenDoorGoal(this));
         this.goalSelector.addGoal(3, new Raider.HoldGroundAttackGoal(this, 10.0F));
-        this.goalSelector.addGoal(4, new SkirmisherMeleeAttackGoal(this));
+        // a mounted mob's attack box already spans its vehicle (Mob.getAttackBoundingBox), so ravager riders reach
+        this.goalSelector.addGoal(4, new MeleeAttackGoal(this, 1.1D, false));
         this.targetSelector.addGoal(1, (new HurtByTargetGoal(this, Raider.class)).setAlertOthers());
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, AbstractVillager.class, true));
@@ -85,7 +85,7 @@ public class Skirmisher extends AbstractIllager {
     @Override
     public boolean isAlliedTo(Entity entity) {
         if (super.isAlliedTo(entity)) return true;
-        if (entity instanceof LivingEntity livingEntity && livingEntity.getMobType() == MobType.ILLAGER) return (this.getTeam() == null && entity.getTeam() == null);
+        if (entity.getType().is(EntityTypeTags.ILLAGER)) return (this.getTeam() == null && entity.getTeam() == null);
         return false;
     }
 
@@ -98,28 +98,13 @@ public class Skirmisher extends AbstractIllager {
 
     @Nullable
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor levelaccessor, DifficultyInstance difficulty, MobSpawnType spawntype, @Nullable SpawnGroupData data, @Nullable CompoundTag tag) {
-        SpawnGroupData spawngroupdata = super.finalizeSpawn(levelaccessor, difficulty, spawntype, data, tag);
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor levelaccessor, DifficultyInstance difficulty, MobSpawnType spawntype, @Nullable SpawnGroupData data) {
+        SpawnGroupData spawngroupdata = super.finalizeSpawn(levelaccessor, difficulty, spawntype, data);
         ((GroundPathNavigation)this.getNavigation()).setCanOpenDoors(true);
         RandomSource randomsource = levelaccessor.getRandom();
         this.populateDefaultEquipmentSlots(randomsource, difficulty);
-        this.populateDefaultEquipmentEnchantments(randomsource, difficulty);
+        this.populateDefaultEquipmentEnchantments(levelaccessor, randomsource, difficulty);
         return spawngroupdata;
-    }
-
-    private static class SkirmisherMeleeAttackGoal extends MeleeAttackGoal {
-        public SkirmisherMeleeAttackGoal(Skirmisher entity) {
-            super(entity, 1.1D, false);
-        }
-
-        @Override
-        protected double getAttackReachSqr(LivingEntity livingentity) {
-            if (this.mob.getVehicle() instanceof Ravager) {
-                float f = this.mob.getVehicle().getBbWidth() - 0.1F;
-                return (f * 2.0F * f * 2.0F + livingentity.getBbWidth());
-            }
-            return super.getAttackReachSqr(livingentity);
-        }
     }
 
     @Override

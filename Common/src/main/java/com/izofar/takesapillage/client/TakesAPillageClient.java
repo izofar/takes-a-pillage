@@ -31,7 +31,7 @@ public final class TakesAPillageClient {
 
     /** Must run on the main thread after items are registered. */
     public static void registerItemProperties() {
-        ItemProperties.register(ModItems.RAVAGER_HORN.value(), new ResourceLocation("tooting"), (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);
+        ItemProperties.register(ModItems.RAVAGER_HORN.value(), ResourceLocation.withDefaultNamespace("tooting"), (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);
     }
 
     /** Blocks drawn with the cutout render type. Forge reads this from the block models' render_type instead. */

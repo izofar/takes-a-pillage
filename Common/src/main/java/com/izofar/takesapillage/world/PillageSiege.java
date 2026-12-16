@@ -2,6 +2,7 @@ package com.izofar.takesapillage.world;
 
 import com.izofar.takesapillage.TakesAPillage;
 import com.izofar.takesapillage.util.ModLists;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -112,9 +113,9 @@ public class PillageSiege implements CustomSpawner {
             // positioned first, so the difficulty used to equip it is the one at the village rather than at 0, 0, 0
             pillager.moveTo(vec3.x, vec3.y, vec3.z, serverLevel.random.nextFloat() * 360.0F, 0.0F);
             pillager.setPersistenceRequired();
-            pillager.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(pillager.blockPosition()), MobSpawnType.EVENT, null, null);
+            pillager.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(pillager.blockPosition()), MobSpawnType.EVENT, null);
             if (serverLevel.random.nextInt(6) < 1) {
-                pillager.setItemSlot(EquipmentSlot.HEAD, Raid.getLeaderBannerInstance());
+                pillager.setItemSlot(EquipmentSlot.HEAD, Raid.getLeaderBannerInstance(serverLevel.registryAccess().lookupOrThrow(Registries.BANNER_PATTERN)));
                 pillager.setDropChance(EquipmentSlot.HEAD, 2.0F);
             }
             serverLevel.addFreshEntityWithPassengers(pillager);

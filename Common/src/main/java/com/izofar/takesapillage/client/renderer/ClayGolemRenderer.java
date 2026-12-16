@@ -26,10 +26,11 @@ public class ClayGolemRenderer extends MobRenderer<ClayGolem, ClayGolemModel> {
         return GOLEM_LOCATION;
     }
 
-    protected void setupRotations(ClayGolem entity, PoseStack stack, float pitch, float yaw, float roll) {
-        super.setupRotations(entity, stack, pitch, yaw, roll);
+    @Override
+    protected void setupRotations(ClayGolem entity, PoseStack stack, float bob, float yBodyRot, float partialTick, float scale) {
+        super.setupRotations(entity, stack, bob, yBodyRot, partialTick, scale);
         if (entity.walkAnimation.speed() >= 0.01D) {
-            float f1 = entity.walkAnimation.position(roll) + 6.0F;
+            float f1 = entity.walkAnimation.position(partialTick) + 6.0F;
             float f2 = (Math.abs(f1 % 13.0F - 6.5F) - 3.25F) / 3.25F;
             stack.mulPose(Axis.ZP.rotationDegrees(6.5F * f2));
         }

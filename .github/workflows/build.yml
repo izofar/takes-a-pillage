@@ -35,6 +35,7 @@ jobs:
           name: jars
           path: |
             Fabric/build/libs/takesapillage-*.jar
+            NeoForge/build/libs/takesapillage-*.jar
             Forge/build/libs/takesapillage-*.jar
             !**/*-dev-shadow.jar
           if-no-files-found: error
@@ -47,7 +48,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        loader: [fabric, forge]
+        loader: [fabric, neoforge, forge]
     steps:
       - uses: actions/checkout@v4
 

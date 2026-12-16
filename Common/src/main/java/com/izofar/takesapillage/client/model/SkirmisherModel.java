@@ -137,12 +137,12 @@ public class SkirmisherModel extends HierarchicalModel<Skirmisher> implements Ar
     }
 
     @Override
-    public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-        this.head.render(poseStack, buffer, packedLight, packedOverlay);
-        this.body.render(poseStack, buffer, packedLight, packedOverlay);
-        this.left_arm.render(poseStack, buffer, packedLight, packedOverlay);
-        this.right_arm.render(poseStack, buffer, packedLight, packedOverlay);
-        this.left_leg.render(poseStack, buffer, packedLight, packedOverlay);
-        this.right_leg.render(poseStack, buffer, packedLight, packedOverlay);
+    public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, int color) {
+        this.head.render(poseStack, buffer, packedLight, packedOverlay, color);
+        this.body.render(poseStack, buffer, packedLight, packedOverlay, color);
+        this.left_arm.render(poseStack, buffer, packedLight, packedOverlay, color);
+        this.right_arm.render(poseStack, buffer, packedLight, packedOverlay, color);
+        this.left_leg.render(poseStack, buffer, packedLight, packedOverlay, color);
+        this.right_leg.render(poseStack, buffer, packedLight, packedOverlay, color);
     }
 }

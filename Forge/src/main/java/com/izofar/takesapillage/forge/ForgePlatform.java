@@ -9,7 +9,6 @@ import java.util.function.Supplier;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -19,7 +18,6 @@ import net.minecraft.world.entity.raid.Raider;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.RecordItem;
 import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.loading.FMLPaths;
@@ -47,11 +45,6 @@ public final class ForgePlatform implements Platform {
     }
 
     @Override
-    public Item createRecordItem(int comparatorValue, Holder<SoundEvent> sound, Item.Properties properties, int lengthInSeconds) {
-        return new RecordItem(comparatorValue, sound::value, properties, lengthInSeconds);
-    }
-
-    @Override
     public void registerRaiderType(String name, EntityType<? extends Raider> entityType, int[] spawnsPerWave) {
         Raid.RaiderType.create(name, entityType, spawnsPerWave);
     }
@@ -62,7 +55,7 @@ public final class ForgePlatform implements Platform {
     }
 
     @Override
-    public AbstractArrow customArrow(ItemStack weapon, AbstractArrow arrow) {
+    public AbstractArrow customArrow(ItemStack weapon, ItemStack projectile, AbstractArrow arrow) {
         return weapon.getItem() instanceof BowItem bowItem ? bowItem.customArrow(arrow) : arrow;
     }
 

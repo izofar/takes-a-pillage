@@ -2,13 +2,14 @@
 # Boots a headless dev server for one loader, lets it load every datapack file (loot tables, tags, advancements,
 # worldgen, structures), then fails if the log contains load errors or a crash that mention the mod.
 #
-# Usage: scripts/validate-resources.sh <fabric|forge> [timeout-seconds]
+# Usage: scripts/validate-resources.sh <fabric|neoforge|forge> [timeout-seconds]
 set -euo pipefail
 
-loader="${1:?usage: $0 <fabric|forge> [timeout-seconds]}"
+loader="${1:?usage: $0 <fabric|neoforge|forge> [timeout-seconds]}"
 timeout_seconds="${2:-900}"
 case "$loader" in
   fabric) project=Fabric ;;
+  neoforge) project=NeoForge ;;
   forge) project=Forge ;;
   *) echo "unknown loader: $loader" >&2; exit 2 ;;
 esac

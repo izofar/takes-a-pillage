@@ -48,5 +48,6 @@ jobs:
           fail_on_unmatched_files: true
           files: |
             Fabric/build/libs/takesapillage-${{ steps.version.outputs.mod_version }}-${{ steps.version.outputs.mc_version }}-fabric.jar
+            NeoForge/build/libs/takesapillage-${{ steps.version.outputs.mod_version }}-${{ steps.version.outputs.mc_version }}-neoforge.jar
             Forge/build/libs/takesapillage-${{ steps.version.outputs.mod_version }}-${{ steps.version.outputs.mc_version }}-forge.jar
             */build/libs/takesapillage-${{ steps.version.outputs.mod_version }}-${{ steps.version.outputs.mc_version }}-*-sources.jar

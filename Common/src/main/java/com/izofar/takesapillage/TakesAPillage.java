@@ -49,13 +49,22 @@ public final class TakesAPillage {
         ModRegistry.bootstrap();
     }
 
+    /** How many of each raider join each raid wave (index 0 is unused, as in vanilla). */
+    public static final int[] ARCHER_WAVES = {0, 2, 0, 0, 2, 3, 2, 4};
+    public static final int[] SKIRMISHER_WAVES = {0, 0, 0, 2, 0, 1, 1, 2};
+    public static final int[] LEGIONER_WAVES = {0, 0, 0, 0, 2, 0, 2, 3};
+
     /** Runs once every registry is filled, before any world loads. */
     public static void commonSetup() {
         ModLists.addVillagerHostiles();
-        PotionBrewing.addMix(Potions.WATER, ModItems.STALE_WART.value(), Potions.AWKWARD);
-        Platform.INSTANCE.registerRaiderType("ARCHER", ModEntityTypes.ARCHER.value(), new int[] {0, 2, 0, 0, 2, 3, 2, 4});
-        Platform.INSTANCE.registerRaiderType("SKIRMISHER", ModEntityTypes.SKIRMISHER.value(), new int[] {0, 0, 0, 2, 0, 1, 1, 2});
-        Platform.INSTANCE.registerRaiderType("LEGIONER", ModEntityTypes.LEGIONER.value(), new int[] {0, 0, 0, 0, 2, 0, 2, 3});
+        Platform.INSTANCE.registerRaiderType("ARCHER", ModEntityTypes.ARCHER.value(), ARCHER_WAVES);
+        Platform.INSTANCE.registerRaiderType("SKIRMISHER", ModEntityTypes.SKIRMISHER.value(), SKIRMISHER_WAVES);
+        Platform.INSTANCE.registerRaiderType("LEGIONER", ModEntityTypes.LEGIONER.value(), LEGIONER_WAVES);
+    }
+
+    /** Brewing recipes are rebuilt with each server's registries; every loader calls this from its brewing hook. */
+    public static void registerBrewingRecipes(PotionBrewing.Builder builder) {
+        builder.addMix(Potions.WATER, ModItems.STALE_WART.value(), Potions.AWKWARD);
     }
 
     public static void onEntityAttributeCreation(BiConsumer<EntityType<? extends LivingEntity>, AttributeSupplier> event) {
@@ -96,22 +105,27 @@ public final class TakesAPillage {
     }
 
     /**
-     * Runs the effect cure of a milk bucket, sparing Bad Omen unless the config lets milk remove it. Bad Omen is set
-     * aside without an update packet and put back the same way, so clients never see it flicker.
+     * Runs the effect cure of a milk bucket, sparing Bad Omen unless the config lets milk remove it. Raid Omen, which
+     * Bad Omen turns into inside a village, is spared with it. The omens are set aside without an update packet and
+     * put back the same way, so clients never see them flicker.
      */
     public static boolean cureMilkEffects(LivingEntity entity, Predicate<LivingEntity> cure) {
         if (ModConfig.milkRemovesBadOmen) {
             return cure.test(entity);
         }
         MobEffectInstance badOmen = entity.removeEffectNoUpdate(MobEffects.BAD_OMEN);
+        MobEffectInstance raidOmen = entity.removeEffectNoUpdate(MobEffects.RAID_OMEN);
         boolean cured = cure.test(entity);
         if (badOmen != null) {
             entity.getActiveEffectsMap().put(MobEffects.BAD_OMEN, badOmen);
+        }
+        if (raidOmen != null) {
+            entity.getActiveEffectsMap().put(MobEffects.RAID_OMEN, raidOmen);
         }
         return cured;
     }
 
     public static ResourceLocation id(String path) {
-        return new ResourceLocation(MODID, path);
+        return ResourceLocation.fromNamespaceAndPath(MODID, path);
     }
 }
