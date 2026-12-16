@@ -13,6 +13,8 @@ Welcome to the **It Takes a Pillage** GitHub page! Pillagers no longer sit idly 
 
 **It Takes a Pillage** runs on both **Forge**, **NeoForge**, and **Fabric**. Having been conceived as part of a Vanilla+ mod to bring back alpha difficulty, **It Takes a Pillage** has grown to be one of the most downloaded pillager mods! I humbly thank you for helping me through this accomplishment.
 
+See the [changelog](CHANGELOG.md) for what changed in each version.
+
 ## License
 
 * Code is licensed under the [MIT License](LICENSE).
