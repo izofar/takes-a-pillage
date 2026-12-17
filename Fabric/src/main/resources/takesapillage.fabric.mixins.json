@@ -4,7 +4,6 @@
   "compatibilityLevel": "JAVA_21",
   "package": "com.izofar.takesapillage.fabric.mixin",
   "mixins": [
-    "MilkBucketItemMixin",
     "RaiderTypeAccessor"
   ],
   "client": [],

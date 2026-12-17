@@ -7,12 +7,8 @@
     "WN"
   ],
   "key": {
-    "N": {
-      "item": "minecraft:nether_brick"
-    },
-    "W": {
-      "item": "takesapillage:stale_wart"
-    }
+    "N": "minecraft:nether_brick",
+    "W": "takesapillage:stale_wart"
   },
   "result": {
     "id": "minecraft:red_nether_bricks"

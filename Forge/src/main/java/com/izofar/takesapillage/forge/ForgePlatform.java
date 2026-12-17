@@ -10,16 +10,12 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.entity.raid.Raid;
 import net.minecraft.world.entity.raid.Raider;
 import net.minecraft.world.item.BowItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.common.ForgeSpawnEggItem;
-import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.registries.DeferredRegister;
 
@@ -27,8 +23,8 @@ public final class ForgePlatform implements Platform {
     private static final Map<ResourceKey<? extends Registry<?>>, DeferredRegister<?>> REGISTERS = new LinkedHashMap<>();
 
     /** Attaches every deferred register created during bootstrap to the mod event bus. */
-    static void registerAll(IEventBus modEventBus) {
-        REGISTERS.values().forEach(register -> register.register(modEventBus));
+    static void registerAll(BusGroup modBusGroup) {
+        REGISTERS.values().forEach(register -> register.register(modBusGroup));
     }
 
     @Override
@@ -38,21 +34,20 @@ public final class ForgePlatform implements Platform {
         return new RegistryObjectHolder<>(register.register(path, factory));
     }
 
-    @Override
-    @SuppressWarnings("unchecked")
-    public Item createSpawnEgg(Holder<? extends EntityType<? extends Mob>> entityType, int backgroundColor, int highlightColor, Item.Properties properties) {
-        return new ForgeSpawnEggItem(() -> (EntityType<? extends Mob>) entityType.value(), backgroundColor, highlightColor, properties);
-    }
 
+    /**
+     * Forge patches {@link Raid.RaiderType} into an extensible enum at runtime, but its userdev jar (the one compiled
+     * against) lacks the patch, so the {@code create} method is looked up reflectively.
+     */
     @Override
     public void registerRaiderType(String name, EntityType<? extends Raider> entityType, int[] spawnsPerWave) {
-        Raid.RaiderType.create(name, entityType, spawnsPerWave);
+        try {
+            Raid.RaiderType.class.getMethod("create", String.class, EntityType.class, int[].class).invoke(null, name, entityType, spawnsPerWave);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("Could not add raider type " + name, e);
+        }
     }
 
-    @Override
-    public boolean canDisableShield(ItemStack weapon, ItemStack shield, LivingEntity defender, LivingEntity attacker) {
-        return weapon.canDisableShield(shield, defender, attacker);
-    }
 
     @Override
     public AbstractArrow customArrow(ItemStack weapon, ItemStack projectile, AbstractArrow arrow) {

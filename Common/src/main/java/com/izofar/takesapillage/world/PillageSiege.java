@@ -11,8 +11,8 @@ import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.monster.AbstractIllager;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.monster.illager.AbstractIllager;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.raid.Raid;
@@ -37,24 +37,23 @@ public class PillageSiege implements CustomSpawner {
     private int spawnZ;
 
     @Override
-    public int tick(ServerLevel serverlevel, boolean spawnEnemies, boolean spawnFriendlies) {
-        if (!serverlevel.isDay() && spawnEnemies) {
-            float f = serverlevel.getTimeOfDay(0.0F);
-            if ((double)f == 0.5D) {
+    public void tick(ServerLevel serverlevel, boolean spawnEnemies) {
+        if (!serverlevel.isBrightOutside() && spawnEnemies) {
+            if (serverlevel.getDayTime() % 24000L == 18000L) {
                 this.siegeState = serverlevel.random.nextInt(10) == 0 ? State.SIEGE_TONIGHT : State.SIEGE_DONE;
             }
             if (this.siegeState == State.SIEGE_DONE) {
-                return 0;
+                return;
             } else {
                 if (!this.hasSetupSiege) {
                     if (!this.tryToSetupSiege(serverlevel)) {
-                        return 0;
+                        return;
                     }
                     this.hasSetupSiege = true;
                 }
                 if (this.nextSpawnTime > 0) {
                     --this.nextSpawnTime;
-                    return 0;
+                    return;
                 } else {
                     this.nextSpawnTime = 2;
                     if (this.pillagersToSpawn > 0) {
@@ -63,13 +62,13 @@ public class PillageSiege implements CustomSpawner {
                     } else {
                         this.siegeState = State.SIEGE_DONE;
                     }
-                    return 1;
+                    return;
                 }
             }
         } else {
             this.siegeState = State.SIEGE_DONE;
             this.hasSetupSiege = false;
-            return 0;
+            return;
         }
     }
 
@@ -90,7 +89,7 @@ public class PillageSiege implements CustomSpawner {
                             break;
                         }
                     }
-                    if (serverLevel.getTimeOfDay(serverLevel.dayTime()) > Mth.frac(11.0D / 24.0D)) {
+                    if (timeOfDay(serverLevel.getDayTime()) > Mth.frac(11.0D / 24.0D)) {
                         serverLevel.playSound(null, blockpos.getX(), blockpos.getY(), blockpos.getZ(), SoundEvents.RAID_HORN.value(), SoundSource.NEUTRAL, 64.0F, 1.0F);
                         serverLevel.playSound(null, blockpos.getX(), blockpos.getY(), blockpos.getZ(), SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 2.0F, 1.0F);
                         serverLevel.gameEvent(null, GameEvent.BLOCK_CHANGE, blockpos);
@@ -105,17 +104,17 @@ public class PillageSiege implements CustomSpawner {
     private void trySpawn(ServerLevel serverLevel) {
         Vec3 vec3 = findRandomSpawnPos(serverLevel, new BlockPos(this.spawnX, this.spawnY, this.spawnZ));
         if (vec3 != null) {
-            AbstractIllager pillager = ModLists.PILLAGE_SIEGE_MOBS.getRandom(serverLevel.random).orElseThrow().getData().get().create(serverLevel);
+            AbstractIllager pillager = ModLists.PILLAGE_SIEGE_MOBS.getRandomOrThrow(serverLevel.random).get().create(serverLevel, EntitySpawnReason.EVENT);
             if (pillager == null) {
                 TakesAPillage.LOGGER.warn("Failed to create pillager for pillage siege at {}", vec3);
                 return;
             }
             // positioned first, so the difficulty used to equip it is the one at the village rather than at 0, 0, 0
-            pillager.moveTo(vec3.x, vec3.y, vec3.z, serverLevel.random.nextFloat() * 360.0F, 0.0F);
+            pillager.snapTo(vec3.x, vec3.y, vec3.z, serverLevel.random.nextFloat() * 360.0F, 0.0F);
             pillager.setPersistenceRequired();
-            pillager.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(pillager.blockPosition()), MobSpawnType.EVENT, null);
+            pillager.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(pillager.blockPosition()), EntitySpawnReason.EVENT, null);
             if (serverLevel.random.nextInt(6) < 1) {
-                pillager.setItemSlot(EquipmentSlot.HEAD, Raid.getLeaderBannerInstance(serverLevel.registryAccess().lookupOrThrow(Registries.BANNER_PATTERN)));
+                pillager.setItemSlot(EquipmentSlot.HEAD, Raid.getOminousBannerInstance(serverLevel.registryAccess().lookupOrThrow(Registries.BANNER_PATTERN)));
                 pillager.setDropChance(EquipmentSlot.HEAD, 2.0F);
             }
             serverLevel.addFreshEntityWithPassengers(pillager);
@@ -129,10 +128,17 @@ public class PillageSiege implements CustomSpawner {
             int k = blockPos.getZ() + serverLevel.random.nextInt(16) - 8;
             int l = serverLevel.getHeight(Heightmap.Types.WORLD_SURFACE, j, k);
             BlockPos blockpos = new BlockPos(j, l, k);
-            if (serverLevel.isVillage(blockpos) && Monster.checkMonsterSpawnRules(EntityType.PILLAGER, serverLevel, MobSpawnType.EVENT, blockpos, serverLevel.random))
+            if (serverLevel.isVillage(blockpos) && Monster.checkMonsterSpawnRules(EntityType.PILLAGER, serverLevel, EntitySpawnReason.EVENT, blockpos, serverLevel.random))
                 return Vec3.atBottomCenterOf(blockpos);
         }
         return null;
+    }
+
+    /** The overworld sun position, 0 at noon and 0.5 at midnight, as Minecraft computed it before 1.21.11. */
+    private static float timeOfDay(long dayTime) {
+        double d = Mth.frac(dayTime / 24000.0D - 0.25D);
+        double e = 0.5D - Math.cos(d * Math.PI) / 2.0D;
+        return (float) (d * 2.0D + e) / 3.0F;
     }
 
     enum State {

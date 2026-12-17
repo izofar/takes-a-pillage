@@ -1,12 +1,11 @@
 package com.izofar.takesapillage.client.model;
 
-import com.izofar.takesapillage.entity.Legioner;
-import net.minecraft.client.model.IllagerModel;
+import com.izofar.takesapillage.client.renderer.state.LegionerRenderState;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.world.InteractionHand;
+import net.minecraft.client.model.monster.illager.IllagerModel;
 import net.minecraft.world.entity.HumanoidArm;
 
-public class LegionerModel extends IllagerModel<Legioner> {
+public class LegionerModel extends IllagerModel<LegionerRenderState> {
 
     private final ModelPart rightArm;
     private final ModelPart leftArm;
@@ -18,15 +17,12 @@ public class LegionerModel extends IllagerModel<Legioner> {
     }
 
     @Override
-    public void setupAnim(Legioner legioner, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-        super.setupAnim(legioner, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-        if(legioner.isAlive() && legioner.isUsingShield()){
-            boolean flag = legioner.getMainArm() == HumanoidArm.RIGHT;
-            if ((legioner.getShieldHand() == InteractionHand.MAIN_HAND) == flag) {
-                this.poseRightArmShield();
-            } else if ((legioner.getShieldHand() == InteractionHand.OFF_HAND) == flag){
-                this.poseLeftArmShield();
-            }
+    public void setupAnim(LegionerRenderState state) {
+        super.setupAnim(state);
+        if (state.shieldArm == HumanoidArm.RIGHT) {
+            this.poseRightArmShield();
+        } else if (state.shieldArm == HumanoidArm.LEFT) {
+            this.poseLeftArmShield();
         }
     }
 

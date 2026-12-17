@@ -2,14 +2,13 @@ package com.izofar.takesapillage.entity;
 
 import com.izofar.takesapillage.entity.ai.ShieldGoal;
 import com.izofar.takesapillage.init.ModSounds;
-import com.izofar.takesapillage.platform.Platform;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
@@ -26,20 +25,21 @@ import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
-import net.minecraft.world.entity.animal.IronGolem;
-import net.minecraft.world.entity.monster.AbstractIllager;
+import net.minecraft.world.entity.animal.golem.IronGolem;
+import net.minecraft.world.entity.monster.illager.AbstractIllager;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.npc.AbstractVillager;
+import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.raid.Raider;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 
 import org.jetbrains.annotations.Nullable;
 import com.izofar.takesapillage.TakesAPillage;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class Legioner extends AbstractIllager implements IShieldedMob {
 
@@ -47,7 +47,7 @@ public class Legioner extends AbstractIllager implements IShieldedMob {
     private static final EntityDataAccessor<Boolean> DATA_SHIELD_HAND = SynchedEntityData.defineId(Legioner.class, EntityDataSerializers.BOOLEAN); // True for Main Hand, False for Offhand
     private static final EntityDataAccessor<Integer> DATA_SHIELD_COOLDOWN = SynchedEntityData.defineId(Legioner.class, EntityDataSerializers.INT);
 
-    private static final ResourceLocation SPEED_MODIFIER_BLOCKING_ID = TakesAPillage.id("shielded_speed_penalty");
+    private static final Identifier SPEED_MODIFIER_BLOCKING_ID = TakesAPillage.id("shielded_speed_penalty");
     private static final AttributeModifier SPEED_MODIFIER_BLOCKING = new AttributeModifier(SPEED_MODIFIER_BLOCKING_ID, -0.10D, AttributeModifier.Operation.ADD_VALUE);
 
     public Legioner(EntityType<? extends AbstractIllager> entitytype, Level world) { super(entitytype, world); }
@@ -89,14 +89,14 @@ public class Legioner extends AbstractIllager implements IShieldedMob {
     @Override
     public void tick(){
         super.tick();
-        if(!this.level().isClientSide){
+        if(!this.level().isClientSide()){
             this.decrementShieldCooldown();
         }
     }
 
     @Nullable
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor levelaccessor, DifficultyInstance difficulty, MobSpawnType spawntype, @Nullable SpawnGroupData data) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor levelaccessor, DifficultyInstance difficulty, EntitySpawnReason spawntype, @Nullable SpawnGroupData data) {
         SpawnGroupData spawngroupdata = super.finalizeSpawn(levelaccessor, difficulty, spawntype, data);
         ((GroundPathNavigation)this.getNavigation()).setCanOpenDoors(true);
         RandomSource randomsource = levelaccessor.getRandom();
@@ -111,12 +111,6 @@ public class Legioner extends AbstractIllager implements IShieldedMob {
         this.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.SHIELD));
     }
 
-    @Override
-    public boolean isAlliedTo(Entity entity) {
-        if (super.isAlliedTo(entity)) return true;
-        else if (entity.getType().is(EntityTypeTags.ILLAGER)) return (this.getTeam() == null && entity.getTeam() == null);
-        return false;
-    }
 
     @Override
     public AbstractIllager.IllagerArmPose getArmPose() {
@@ -132,14 +126,16 @@ public class Legioner extends AbstractIllager implements IShieldedMob {
         if(!this.isUsingShield()){
             super.knockback(x, y, z);
         }else{
-            this.playSound(SoundEvents.SHIELD_BLOCK, 1.0F, 0.8F + this.level().random.nextFloat() * 0.4F);
+            this.playSound(SoundEvents.SHIELD_BLOCK.value(), 1.0F, 0.8F + this.level().random.nextFloat() * 0.4F);
         }
     }
 
     @Override
-    protected void blockUsingShield(LivingEntity attacker) {
-        super.blockUsingShield(attacker);
-        if (Platform.INSTANCE.canDisableShield(attacker.getMainHandItem(), this.useItem, this, attacker)) {
+    protected void blockUsingItem(ServerLevel level, LivingEntity attacker) {
+        super.blockUsingItem(level, attacker);
+        // weapons that disable a player's shield (axes) disable the legioner's too
+        BlocksAttacks blocksAttacks = this.useItem.get(DataComponents.BLOCKS_ATTACKS);
+        if (blocksAttacks != null && blocksAttacks.disableCooldownScale() > 0.0F && attacker.getSecondsToDisableBlocking() > 0.0F) {
             this.disableShield();
         }
     }
@@ -148,7 +144,7 @@ public class Legioner extends AbstractIllager implements IShieldedMob {
         this.setShieldCooldown(60);
         this.stopUsingShield();
         this.level().broadcastEntityEvent(this, (byte)30);
-        this.playSound(SoundEvents.SHIELD_BREAK, 0.8F, 0.8F + this.level().random.nextFloat() * 0.4F);
+        this.playSound(SoundEvents.SHIELD_BREAK.value(), 0.8F, 0.8F + this.level().random.nextFloat() * 0.4F);
     }
 
     @Override

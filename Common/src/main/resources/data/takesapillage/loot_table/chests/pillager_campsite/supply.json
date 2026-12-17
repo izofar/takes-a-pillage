@@ -242,8 +242,14 @@
                     "color": "black"
                   }
                 ],
-                "minecraft:item_name": "{\"translate\": \"block.minecraft.ominous_banner\"}",
-                "minecraft:hide_additional_tooltip": {},
+                "minecraft:item_name": {
+                  "translate": "block.minecraft.ominous_banner"
+                },
+                "minecraft:tooltip_display": {
+                  "hidden_components": [
+                    "minecraft:banner_patterns"
+                  ]
+                },
                 "minecraft:rarity": "uncommon"
               }
             }

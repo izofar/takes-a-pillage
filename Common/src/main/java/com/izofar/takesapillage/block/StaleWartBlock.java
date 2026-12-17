@@ -8,7 +8,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.BushBlock;
+import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -20,7 +20,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * Nether wart the illagers have worn out with their brewing: it grows on gravel, never grows further, and its wart
  * cannot be planted again. Only the pillager temples place it.
  */
-public class StaleWartBlock extends BushBlock {
+public class StaleWartBlock extends VegetationBlock {
     public static final MapCodec<StaleWartBlock> CODEC = simpleCodec(StaleWartBlock::new);
     public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
     private static final VoxelShape[] SHAPE_BY_AGE = new VoxelShape[] {
@@ -35,7 +35,7 @@ public class StaleWartBlock extends BushBlock {
     }
 
     @Override
-    protected MapCodec<StaleWartBlock> codec() {
+    public MapCodec<StaleWartBlock> codec() {
         return CODEC;
     }
 
@@ -50,7 +50,7 @@ public class StaleWartBlock extends BushBlock {
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+    protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         return new ItemStack(ModItems.STALE_WART.value());
     }
 

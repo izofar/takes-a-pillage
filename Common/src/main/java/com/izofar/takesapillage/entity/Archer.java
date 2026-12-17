@@ -4,7 +4,6 @@ import com.izofar.takesapillage.platform.Platform;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
@@ -18,18 +17,17 @@ import net.minecraft.world.entity.ai.goal.RangedBowAttackGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
-import net.minecraft.world.entity.animal.IronGolem;
-import net.minecraft.world.entity.monster.AbstractIllager;
+import net.minecraft.world.entity.animal.golem.IronGolem;
+import net.minecraft.world.entity.monster.illager.AbstractIllager;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.RangedAttackMob;
-import net.minecraft.world.entity.npc.AbstractVillager;
+import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.entity.raid.Raider;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ProjectileWeaponItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 
@@ -97,13 +95,13 @@ public class Archer extends AbstractIllager implements RangedAttackMob {
     protected AbstractArrow getArrow(ItemStack itemstack, float f, ItemStack weapon) { return ProjectileUtil.getMobArrow(this, itemstack, f, weapon); }
 
     @Override
-    public boolean canFireProjectileWeapon(ProjectileWeaponItem item) {
-        return (item == Items.BOW);
+    public boolean canUseNonMeleeWeapon(ItemStack stack) {
+        return stack.is(Items.BOW);
     }
 
     @Nullable
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor levelaccessor, DifficultyInstance difficulty, MobSpawnType spawntype, @Nullable SpawnGroupData data) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor levelaccessor, DifficultyInstance difficulty, EntitySpawnReason spawntype, @Nullable SpawnGroupData data) {
         data = super.finalizeSpawn(levelaccessor, difficulty, spawntype, data);
         ((GroundPathNavigation)this.getNavigation()).setCanOpenDoors(true);
         RandomSource randomsource = levelaccessor.getRandom();
@@ -113,16 +111,6 @@ public class Archer extends AbstractIllager implements RangedAttackMob {
         return data;
     }
 
-    @Override
-    public boolean isAlliedTo(Entity entity) {
-        if (super.isAlliedTo(entity)) {
-            return true;
-        } else if (entity.getType().is(EntityTypeTags.ILLAGER)) {
-            return this.getTeam() == null && entity.getTeam() == null;
-        } else {
-            return false;
-        }
-    }
 
     @Override
     protected SoundEvent getAmbientSound() {

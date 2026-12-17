@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ServerLevelMixin {
 
     @Inject(method = "tickCustomSpawners", at = @At("TAIL"))
-    private void takesapillage$tickPillageSiege(boolean spawnEnemies, boolean spawnFriendlies, CallbackInfo ci) {
-        TakesAPillage.tickCustomSpawners((ServerLevel) (Object) this, spawnEnemies, spawnFriendlies);
+    private void takesapillage$tickPillageSiege(boolean spawnEnemies, CallbackInfo ci) {
+        TakesAPillage.tickCustomSpawners((ServerLevel) (Object) this, spawnEnemies);
     }
 }

@@ -8,9 +8,7 @@
     "WWW"
   ],
   "key": {
-    "W": {
-      "item": "takesapillage:stale_wart"
-    }
+    "W": "takesapillage:stale_wart"
   },
   "result": {
     "id": "minecraft:nether_wart_block"

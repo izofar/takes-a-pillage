@@ -1,15 +1,14 @@
 package com.izofar.takesapillage.client.model;
 
-import com.izofar.takesapillage.entity.ClayGolem;
-import net.minecraft.client.model.HierarchicalModel;
+import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
+import net.minecraft.client.renderer.entity.state.IronGolemRenderState;
 import net.minecraft.util.Mth;
 
-public class ClayGolemModel extends HierarchicalModel<ClayGolem> {
+public class ClayGolemModel extends EntityModel<IronGolemRenderState> {
 
-    private final ModelPart root;
     private final ModelPart head;
     private final ModelPart right_arm;
     private final ModelPart left_arm;
@@ -17,7 +16,7 @@ public class ClayGolemModel extends HierarchicalModel<ClayGolem> {
     private final ModelPart left_leg;
 
     public ClayGolemModel(ModelPart root) {
-        this.root = root;
+        super(root);
         this.head = root.getChild("head");
         this.right_arm = root.getChild("right_arm");
         this.left_arm = root.getChild("left_arm");
@@ -38,34 +37,30 @@ public class ClayGolemModel extends HierarchicalModel<ClayGolem> {
     }
 
     @Override
-    public ModelPart root() {
-        return this.root;
-    }
-
-    public void setupAnim(ClayGolem entity, float t, float theta, float unused, float phi, float psi) {
-        this.head.yRot = phi * 0.017453292F;
-        this.head.xRot = psi * 0.017453292F;
-        this.right_leg.xRot = -1.5F * Mth.triangleWave(t, 13.0F) * theta;
-        this.left_leg.xRot = 1.5F * Mth.triangleWave(t, 13.0F) * theta;
-        this.right_leg.yRot = 0.0F;
-        this.left_leg.yRot = 0.0F;
-    }
-
-    public void prepareMobModel(ClayGolem entity, float t, float theta, float phi) {
-        int i = entity.getAttackAnimationTick();
-        if (i > 0) {
-            this.right_arm.xRot = -2.0F + 1.5F * Mth.triangleWave(i - phi, 10.0F);
-            this.left_arm.xRot = -2.0F + 1.5F * Mth.triangleWave(i - phi, 10.0F);
+    public void setupAnim(IronGolemRenderState state) {
+        super.setupAnim(state);
+        float attackTicks = state.attackTicksRemaining;
+        float speed = state.walkAnimationSpeed;
+        float pos = state.walkAnimationPos;
+        if (attackTicks > 0.0F) {
+            this.right_arm.xRot = -2.0F + 1.5F * Mth.triangleWave(attackTicks, 10.0F);
+            this.left_arm.xRot = -2.0F + 1.5F * Mth.triangleWave(attackTicks, 10.0F);
         } else {
-            int j = entity.getOfferFlowerTick();
+            int j = state.offerFlowerTick;
             if (j > 0) {
                 this.right_arm.xRot = -0.8F + 0.025F * Mth.triangleWave(j, 70.0F);
                 this.left_arm.xRot = 0.0F;
             } else {
-                this.right_arm.xRot = (-0.2F + 1.5F * Mth.triangleWave(t, 13.0F)) * theta;
-                this.left_arm.xRot = (-0.2F - 1.5F * Mth.triangleWave(t, 13.0F)) * theta;
+                this.right_arm.xRot = (-0.2F + 1.5F * Mth.triangleWave(pos, 13.0F)) * speed;
+                this.left_arm.xRot = (-0.2F - 1.5F * Mth.triangleWave(pos, 13.0F)) * speed;
             }
         }
+        this.head.yRot = state.yRot * 0.017453292F;
+        this.head.xRot = state.xRot * 0.017453292F;
+        this.right_leg.xRot = -1.5F * Mth.triangleWave(pos, 13.0F) * speed;
+        this.left_leg.xRot = 1.5F * Mth.triangleWave(pos, 13.0F) * speed;
+        this.right_leg.yRot = 0.0F;
+        this.left_leg.yRot = 0.0F;
     }
 
     public ModelPart getFlowerHoldingArm() {

@@ -3,29 +3,30 @@ package com.izofar.takesapillage.client.renderer.layer;
 import com.google.common.collect.ImmutableMap;
 import com.izofar.takesapillage.TakesAPillage;
 import com.izofar.takesapillage.client.model.ClayGolemModel;
-import com.izofar.takesapillage.entity.ClayGolem;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.MultiBufferSource;
+import java.util.Map;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.renderer.entity.state.IronGolemRenderState;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Crackiness;
 
-import java.util.Map;
+public class ClayGolemCrackinessLayer extends RenderLayer<IronGolemRenderState, ClayGolemModel> {
 
-public class ClayGolemCrackinessLayer extends RenderLayer<ClayGolem, ClayGolemModel> {
+    private static final Map<Crackiness.Level, Identifier> TEXTURES = ImmutableMap.of(
+            Crackiness.Level.LOW, TakesAPillage.id("textures/entity/clay_golem/clay_golem_crackiness_low.png"),
+            Crackiness.Level.MEDIUM, TakesAPillage.id("textures/entity/clay_golem/clay_golem_crackiness_medium.png"),
+            Crackiness.Level.HIGH, TakesAPillage.id("textures/entity/clay_golem/clay_golem_crackiness_high.png"));
 
-    private static final Map<Crackiness.Level, ResourceLocation> resourceLocations = ImmutableMap.of(Crackiness.Level.LOW, TakesAPillage.id("textures/entity/clay_golem/clay_golem_crackiness_low.png"), Crackiness.Level.MEDIUM, TakesAPillage.id("textures/entity/clay_golem/clay_golem_crackiness_medium.png"), Crackiness.Level.HIGH, TakesAPillage.id("textures/entity/clay_golem/clay_golem_crackiness_high.png"));
+    public ClayGolemCrackinessLayer(RenderLayerParent<IronGolemRenderState, ClayGolemModel> layer) {
+        super(layer);
+    }
 
-    public ClayGolemCrackinessLayer(RenderLayerParent<ClayGolem, ClayGolemModel> layer) { super(layer); }
-
-    public void render(PoseStack stack, MultiBufferSource buffersource, int i, ClayGolem entity, float f0, float f1, float f2, float f3, float f4, float f5) {
-        if (!entity.isInvisible()) {
-            Crackiness.Level claygolem$crackiness = entity.getCrackiness();
-            if (claygolem$crackiness != Crackiness.Level.NONE) {
-                ResourceLocation resourcelocation = resourceLocations.get(claygolem$crackiness);
-                renderColoredCutoutModel(this.getParentModel(), resourcelocation, stack, buffersource, i, entity, -1);
-            }
+    @Override
+    public void submit(PoseStack stack, SubmitNodeCollector collector, int packedLight, IronGolemRenderState state, float yRot, float xRot) {
+        if (!state.isInvisible && state.crackiness != Crackiness.Level.NONE) {
+            renderColoredCutoutModel(this.getParentModel(), TEXTURES.get(state.crackiness), stack, collector, packedLight, state, -1, 1);
         }
     }
 }

@@ -12,32 +12,23 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.entity.raid.Raid;
 import net.minecraft.world.entity.raid.Raider;
-import net.minecraft.world.item.AxeItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.SpawnEggItem;
 
 public final class FabricPlatform implements Platform {
 
     @Override
     @SuppressWarnings("unchecked")
     public <T> Holder<T> register(ResourceKey<? extends Registry<T>> registryKey, String path, Supplier<? extends T> factory) {
-        Registry<T> registry = (Registry<T>) BuiltInRegistries.REGISTRY.get(registryKey.location());
+        Registry<T> registry = (Registry<T>) BuiltInRegistries.REGISTRY.getValue(registryKey.identifier());
         if (registry == null) {
-            throw new IllegalArgumentException("Unknown registry " + registryKey.location());
+            throw new IllegalArgumentException("Unknown registry " + registryKey.identifier());
         }
         return Registry.registerForHolder(registry, TakesAPillage.id(path), factory.get());
     }
 
-    @Override
-    public Item createSpawnEgg(Holder<? extends EntityType<? extends Mob>> entityType, int backgroundColor, int highlightColor, Item.Properties properties) {
-        return new SpawnEggItem(entityType.value(), backgroundColor, highlightColor, properties);
-    }
 
     /**
      * Vanilla has no way to add raiders, so the enum is extended by hand: a new constant is appended to both the
@@ -53,10 +44,6 @@ public final class FabricPlatform implements Platform {
         RaiderTypeAccessor.takesapillage$setRaidValues(extended.clone());
     }
 
-    @Override
-    public boolean canDisableShield(ItemStack weapon, ItemStack shield, LivingEntity defender, LivingEntity attacker) {
-        return weapon.getItem() instanceof AxeItem;
-    }
 
     @Override
     public AbstractArrow customArrow(ItemStack weapon, ItemStack projectile, AbstractArrow arrow) {

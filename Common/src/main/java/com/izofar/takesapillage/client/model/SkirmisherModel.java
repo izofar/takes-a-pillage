@@ -1,22 +1,20 @@
 package com.izofar.takesapillage.client.model;
 
-import com.izofar.takesapillage.entity.Skirmisher;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.AnimationUtils;
 import net.minecraft.client.model.ArmedModel;
 import net.minecraft.client.model.HeadedModel;
-import net.minecraft.client.model.HierarchicalModel;
+import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
+import net.minecraft.client.renderer.entity.state.IllagerRenderState;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
-import net.minecraft.world.entity.monster.AbstractIllager;
+import net.minecraft.world.entity.monster.illager.AbstractIllager;
 
-public class SkirmisherModel extends HierarchicalModel<Skirmisher> implements ArmedModel, HeadedModel {
+public class SkirmisherModel extends EntityModel<IllagerRenderState> implements ArmedModel<IllagerRenderState>, HeadedModel {
 
-    private final ModelPart root;
     private final ModelPart head;
     private final ModelPart body;
     private final ModelPart left_arm;
@@ -25,7 +23,7 @@ public class SkirmisherModel extends HierarchicalModel<Skirmisher> implements Ar
     private final ModelPart right_leg;
 
     public SkirmisherModel(ModelPart root) {
-        this.root = root;
+        super(root);
         this.head = root.getChild("head");
         this.body = root.getChild("body");
         this.left_arm = root.getChild("left_arm");
@@ -49,14 +47,14 @@ public class SkirmisherModel extends HierarchicalModel<Skirmisher> implements Ar
     }
 
     @Override
-    public ModelPart root() {
-        return root;
-    }
-
-    public void setupAnim(Skirmisher skirmisher, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-        this.head.yRot = netHeadYaw * 0.017453292F;
-        this.head.xRot = headPitch * 0.017453292F;
-        if (this.riding) {
+    public void setupAnim(IllagerRenderState state) {
+        super.setupAnim(state);
+        float limbSwing = state.walkAnimationPos;
+        float limbSwingAmount = state.walkAnimationSpeed;
+        float ageInTicks = state.ageInTicks;
+        this.head.yRot = state.yRot * 0.017453292F;
+        this.head.xRot = state.xRot * 0.017453292F;
+        if (state.isRiding) {
             this.right_arm.xRot = -0.62831855F;
             this.right_arm.yRot = 0.0F;
             this.right_arm.zRot = 0.0F;
@@ -83,10 +81,10 @@ public class SkirmisherModel extends HierarchicalModel<Skirmisher> implements Ar
             this.left_leg.yRot = 0.0F;
             this.left_leg.zRot = 0.0F;
         }
-        AbstractIllager.IllagerArmPose abstractillager$illagerarmpose = skirmisher.getArmPose();
+        AbstractIllager.IllagerArmPose abstractillager$illagerarmpose = state.armPose;
         if (abstractillager$illagerarmpose == AbstractIllager.IllagerArmPose.ATTACKING) {
-            if (!skirmisher.getMainHandItem().isEmpty())
-                AnimationUtils.swingWeaponDown(this.right_arm, this.left_arm, skirmisher, this.attackTime, ageInTicks);
+            if (!state.getMainHandItemState().isEmpty())
+                AnimationUtils.swingWeaponDown(this.right_arm, this.left_arm, state.mainArm, state.attackAnim, ageInTicks);
         } else if (abstractillager$illagerarmpose == AbstractIllager.IllagerArmPose.SPELLCASTING) {
             this.right_arm.z = 0.0F;
             this.right_arm.x = -5.0F;
@@ -107,7 +105,7 @@ public class SkirmisherModel extends HierarchicalModel<Skirmisher> implements Ar
         } else if (abstractillager$illagerarmpose == AbstractIllager.IllagerArmPose.CROSSBOW_HOLD) {
             AnimationUtils.animateCrossbowHold(this.right_arm, this.left_arm, this.head, true);
         } else if (abstractillager$illagerarmpose == AbstractIllager.IllagerArmPose.CROSSBOW_CHARGE) {
-            AnimationUtils.animateCrossbowCharge(this.right_arm, this.left_arm, skirmisher, true);
+            AnimationUtils.animateCrossbowCharge(this.right_arm, this.left_arm, state.maxCrossbowChargeDuration, state.ticksUsingItem, true);
         } else if (abstractillager$illagerarmpose == AbstractIllager.IllagerArmPose.CELEBRATING) {
             this.right_arm.z = 0.0F;
             this.right_arm.x = -5.0F;
@@ -132,17 +130,9 @@ public class SkirmisherModel extends HierarchicalModel<Skirmisher> implements Ar
     }
 
     @Override
-    public void translateToHand(HumanoidArm arm, PoseStack stack) {
+    public void translateToHand(IllagerRenderState state, HumanoidArm arm, PoseStack stack) {
+        this.root.translateAndRotate(stack);
         getArm(arm).translateAndRotate(stack);
     }
 
-    @Override
-    public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, int color) {
-        this.head.render(poseStack, buffer, packedLight, packedOverlay, color);
-        this.body.render(poseStack, buffer, packedLight, packedOverlay, color);
-        this.left_arm.render(poseStack, buffer, packedLight, packedOverlay, color);
-        this.right_arm.render(poseStack, buffer, packedLight, packedOverlay, color);
-        this.left_leg.render(poseStack, buffer, packedLight, packedOverlay, color);
-        this.right_leg.render(poseStack, buffer, packedLight, packedOverlay, color);
-    }
 }

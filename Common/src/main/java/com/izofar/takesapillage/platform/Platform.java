@@ -6,11 +6,8 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.entity.raid.Raider;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -25,15 +22,11 @@ public interface Platform {
      */
     <T> Holder<T> register(ResourceKey<? extends Registry<T>> registryKey, String path, Supplier<? extends T> factory);
 
-    Item createSpawnEgg(Holder<? extends EntityType<? extends Mob>> entityType, int backgroundColor, int highlightColor, Item.Properties properties);
-
     /**
      * Adds a raider to every raid wave. Must run after the entity type is registered. NeoForge extends the enum before
      * any mod loads (META-INF/enumextensions.json), so there this does nothing.
      */
     void registerRaiderType(String name, EntityType<? extends Raider> entityType, int[] spawnsPerWave);
-
-    boolean canDisableShield(ItemStack weapon, ItemStack shield, LivingEntity defender, LivingEntity attacker);
 
     /** Lets the bow swap the arrow for its own kind (NeoForge and Forge bows can do this; vanilla and Fabric bows cannot). */
     AbstractArrow customArrow(ItemStack weapon, ItemStack projectile, AbstractArrow arrow);

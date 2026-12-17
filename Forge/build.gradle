@@ -24,7 +24,6 @@ loom {
 		convertAccessWideners = true
 		extraAccessWideners.add("${mod_id}.accesswidener")
 		mixinConfig "${mod_id}.common.mixins.json"
-		mixinConfig "${mod_id}.forge.mixins.json"
 	}
 	runs {
 		client {

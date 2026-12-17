@@ -30,7 +30,7 @@ public abstract class ModStructureUtils {
                 ChunkPos sample = new ChunkPos(chunkX, chunkZ);
                 NoiseColumn column = context.chunkGenerator().getBaseColumn(sample.getMiddleBlockX(), sample.getMiddleBlockZ(), heightAccessor, context.randomState());
                 int surfaceY = getSurfaceY(column, heightAccessor, surface);
-                if (surfaceY < heightAccessor.getMinBuildHeight() || surfaceY < minSurfaceY || (requireDryLand && !column.getBlock(surfaceY).getFluidState().isEmpty())) {
+                if (surfaceY < heightAccessor.getMinY() || surfaceY < minSurfaceY || (requireDryLand && !column.getBlock(surfaceY).getFluidState().isEmpty())) {
                     return false;
                 }
                 maxTerrainHeight = Math.max(maxTerrainHeight, surfaceY);
@@ -45,11 +45,11 @@ public abstract class ModStructureUtils {
 
     /** The highest block of the column that the heightmap counts, or below the world if there is none. */
     private static int getSurfaceY(NoiseColumn column, LevelHeightAccessor heightAccessor, Heightmap.Types surface) {
-        for (int y = heightAccessor.getMaxBuildHeight() - 1; y >= heightAccessor.getMinBuildHeight(); y--) {
+        for (int y = heightAccessor.getMaxY(); y >= heightAccessor.getMinY(); y--) {
             if (surface.isOpaque().test(column.getBlock(y))) {
                 return y;
             }
         }
-        return heightAccessor.getMinBuildHeight() - 1;
+        return heightAccessor.getMinY() - 1;
     }
 }

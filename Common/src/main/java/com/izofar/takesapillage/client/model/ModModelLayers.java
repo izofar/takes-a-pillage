@@ -1,7 +1,7 @@
 package com.izofar.takesapillage.client.model;
 
 import com.izofar.takesapillage.TakesAPillage;
-import net.minecraft.client.model.IllagerModel;
+import net.minecraft.client.model.monster.illager.IllagerModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 

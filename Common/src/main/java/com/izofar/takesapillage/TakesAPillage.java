@@ -16,7 +16,7 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -90,17 +90,17 @@ public final class TakesAPillage {
 
     /**
      * Called next to the vanilla custom spawners (village sieges, patrols, phantoms), so it only runs while the
-     * doMobSpawning game rule is on, and pillagers are never spawned where monsters are not allowed.
+     * spawn_mobs game rule is on, and pillagers are never spawned where monsters are not allowed.
      */
-    public static void tickCustomSpawners(ServerLevel level, boolean spawnEnemies, boolean spawnFriendlies) {
+    public static void tickCustomSpawners(ServerLevel level, boolean spawnEnemies) {
         if (level.dimension() != Level.OVERWORLD) {
             return;
         }
         if (ModConfig.pillageSieges) {
-            PILLAGE_SIEGE.tick(level, spawnEnemies, spawnFriendlies);
+            PILLAGE_SIEGE.tick(level, spawnEnemies);
         }
         if (ModConfig.warbandPatrols) {
-            WARBAND_SPAWNER.tick(level, spawnEnemies, spawnFriendlies);
+            WARBAND_SPAWNER.tick(level, spawnEnemies);
         }
     }
 
@@ -125,7 +125,7 @@ public final class TakesAPillage {
         return cured;
     }
 
-    public static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(MODID, path);
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MODID, path);
     }
 }

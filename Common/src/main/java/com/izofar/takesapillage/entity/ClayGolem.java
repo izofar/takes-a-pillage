@@ -10,11 +10,12 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.animal.IronGolem;
+import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -80,19 +81,19 @@ public class ClayGolem extends IronGolem {
             }
         }
         BlockPos blockpos = blockpattern$patternhelper.getBlock(1, 2, 0).getPos();
-        ClayGolem claygolem = ModEntityTypes.CLAY_GOLEM.value().create(world);
+        ClayGolem claygolem = ModEntityTypes.CLAY_GOLEM.value().create(world, EntitySpawnReason.TRIGGERED);
         if (claygolem == null) {
             return;
         }
         claygolem.setPlayerCreated(true);
-        claygolem.moveTo(blockpos.getX() + 0.5D, blockpos.getY() + 0.05D, blockpos.getZ() + 0.5D, 0.0F, 0.0F);
+        claygolem.snapTo(blockpos.getX() + 0.5D, blockpos.getY() + 0.05D, blockpos.getZ() + 0.5D, 0.0F, 0.0F);
         world.addFreshEntity(claygolem);
         for (ServerPlayer serverPlayer : world.getEntitiesOfClass(ServerPlayer.class, claygolem.getBoundingBox().inflate(5.0D))) {
             CriteriaTriggers.SUMMONED_ENTITY.trigger(serverPlayer, claygolem);
         }
         for (int i = 0; i < golemPattern.getWidth(); i++) {
             for (int k = 0; k < golemPattern.getHeight(); k++) {
-                world.blockUpdated(blockpattern$patternhelper.getBlock(i, k, 0).getPos(), Blocks.AIR);
+                world.updateNeighborsAt(blockpattern$patternhelper.getBlock(i, k, 0).getPos(), Blocks.AIR);
             }
         }
     }
@@ -114,7 +115,7 @@ public class ClayGolem extends IronGolem {
                     itemstack.shrink(1);
                 }
 
-                return InteractionResult.sidedSuccess(this.level().isClientSide);
+                return InteractionResult.SUCCESS;
             }
         }
     }

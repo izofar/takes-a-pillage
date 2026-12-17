@@ -54,6 +54,13 @@ subprojects {
 			}
 			filter { includeGroup("org.parchmentmc.data") }
 		}
+		// Same for Fabric's own artifacts (intermediary, loader, Fabric API): Loom also asks Maven Central for them.
+		exclusiveContent {
+			forRepository {
+				maven { name = "Fabric"; url = "https://maven.fabricmc.net/" }
+			}
+			filter { includeGroupAndSubgroups("net.fabricmc") }
+		}
 	}
 
 	loom {

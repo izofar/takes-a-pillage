@@ -10,16 +10,12 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.entity.raid.Raider;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ProjectileWeaponItem;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.loading.FMLPaths;
-import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class NeoForgePlatform implements Platform {
@@ -37,20 +33,11 @@ public final class NeoForgePlatform implements Platform {
         return register.register(path, factory);
     }
 
-    @Override
-    @SuppressWarnings("unchecked")
-    public Item createSpawnEgg(Holder<? extends EntityType<? extends Mob>> entityType, int backgroundColor, int highlightColor, Item.Properties properties) {
-        return new DeferredSpawnEggItem(() -> (EntityType<? extends Mob>) entityType.value(), backgroundColor, highlightColor, properties);
-    }
 
     /** The raiders are added through META-INF/enumextensions.json, which points at {@link NeoForgeRaiderTypes}. */
     @Override
     public void registerRaiderType(String name, EntityType<? extends Raider> entityType, int[] spawnsPerWave) {}
 
-    @Override
-    public boolean canDisableShield(ItemStack weapon, ItemStack shield, LivingEntity defender, LivingEntity attacker) {
-        return weapon.canDisableShield(shield, defender, attacker);
-    }
 
     @Override
     public AbstractArrow customArrow(ItemStack weapon, ItemStack projectile, AbstractArrow arrow) {

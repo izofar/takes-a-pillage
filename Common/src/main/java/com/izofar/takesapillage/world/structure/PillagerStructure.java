@@ -7,7 +7,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -25,7 +25,7 @@ public class PillagerStructure extends Structure {
     public static final MapCodec<PillagerStructure> CODEC = RecordCodecBuilder.<PillagerStructure>mapCodec(instance ->
             instance.group(PillagerStructure.settingsCodec(instance),
                     StructureTemplatePool.CODEC.fieldOf("start_pool").forGetter(structure -> structure.startPool),
-                    ResourceLocation.CODEC.optionalFieldOf("start_jigsaw_name").forGetter(structure -> structure.startJigsawName),
+                    Identifier.CODEC.optionalFieldOf("start_jigsaw_name").forGetter(structure -> structure.startJigsawName),
                     Codec.intRange(0, 30).fieldOf("size").forGetter(structure -> structure.size),
                     Codec.intRange(0, 30).fieldOf("terrain_search_radius").forGetter(structure -> structure.terrainSearchRadius),
                     Codec.intRange(0, 30).fieldOf("max_terrain_range").forGetter(structure -> structure.maxTerrainRange),
@@ -37,7 +37,7 @@ public class PillagerStructure extends Structure {
             ).apply(instance, PillagerStructure::new));
 
     private final Holder<StructureTemplatePool> startPool;
-    private final Optional<ResourceLocation> startJigsawName;
+    private final Optional<Identifier> startJigsawName;
     private final int size;
     private final int terrainSearchRadius;
     private final int maxTerrainRange;
@@ -49,7 +49,7 @@ public class PillagerStructure extends Structure {
 
     public PillagerStructure(Structure.StructureSettings config,
                              Holder<StructureTemplatePool> startPool,
-                             Optional<ResourceLocation> startJigsawName,
+                             Optional<Identifier> startJigsawName,
                              int size,
                              int terrainSearchRadius,
                              int maxTerrainRange,
@@ -83,7 +83,7 @@ public class PillagerStructure extends Structure {
             return Optional.empty();
         }
         BlockPos blockpos = context.chunkPos().getMiddleBlockPosition(0);
-        return JigsawPlacement.addPieces(context, this.startPool, this.startJigsawName, this.size, blockpos, false, this.projectStartToHeightmap, this.maxDistanceFromCenter,
+        return JigsawPlacement.addPieces(context, this.startPool, this.startJigsawName, this.size, blockpos, false, this.projectStartToHeightmap, new JigsawStructure.MaxDistance(this.maxDistanceFromCenter),
                 PoolAliasLookup.create(List.of(), blockpos, context.seed()), JigsawStructure.DEFAULT_DIMENSION_PADDING, JigsawStructure.DEFAULT_LIQUID_SETTINGS);
     }
 }

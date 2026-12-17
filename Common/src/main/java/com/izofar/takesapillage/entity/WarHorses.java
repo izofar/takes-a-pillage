@@ -2,16 +2,17 @@ package com.izofar.takesapillage.entity;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.core.Holder;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.animal.horse.AbstractHorse;
-import net.minecraft.world.entity.animal.horse.Horse;
-import net.minecraft.world.entity.animal.horse.Markings;
-import net.minecraft.world.entity.animal.horse.Variant;
+import net.minecraft.world.entity.animal.equine.AbstractHorse;
+import net.minecraft.world.entity.animal.equine.Horse;
+import net.minecraft.world.entity.animal.equine.Markings;
+import net.minecraft.world.entity.animal.equine.Variant;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -44,12 +45,12 @@ public final class WarHorses {
      * @param patrolMount whether the horse despawns with a patrol (see {@link #PATROL_MOUNT_TAG})
      */
     @Nullable
-    public static Horse mount(ServerLevelAccessor level, Mob rider, MobSpawnType spawnType, @Nullable Variant variant, boolean patrolMount) {
-        Horse horse = EntityType.HORSE.create(level.getLevel());
+    public static Horse mount(ServerLevelAccessor level, Mob rider, EntitySpawnReason spawnType, @Nullable Variant variant, boolean patrolMount) {
+        Horse horse = EntityType.HORSE.create(level.getLevel(), spawnType);
         if (horse == null) {
             return null;
         }
-        horse.moveTo(rider.getX(), rider.getY(), rider.getZ(), rider.getYRot(), 0.0F);
+        horse.snapTo(rider.getX(), rider.getY(), rider.getZ(), rider.getYRot(), 0.0F);
         horse.finalizeSpawn(level, level.getCurrentDifficultyAt(rider.blockPosition()), spawnType, null);
         if (variant != null) {
             horse.setVariantAndMarkings(variant, Markings.NONE);
@@ -59,14 +60,14 @@ public final class WarHorses {
         setBase(horse, Attributes.JUMP_STRENGTH, MAX_JUMP_STRENGTH);
         horse.setHealth(horse.getMaxHealth());
         horse.setTamed(true);
-        horse.equipSaddle(new ItemStack(Items.SADDLE), null);
+        horse.setItemSlot(EquipmentSlot.SADDLE, new ItemStack(Items.SADDLE));
         horse.setBodyArmorItem(new ItemStack(Items.IRON_HORSE_ARMOR));
         if (patrolMount) {
             horse.addTag(PATROL_MOUNT_TAG);
         } else {
             horse.setPersistenceRequired();
         }
-        rider.startRiding(horse, true);
+        rider.startRiding(horse, true, true);
         return horse;
     }
 
